@@ -158,16 +158,6 @@
           
           <p>
 <a href="https://github.com/doorkeeper-gem/doorkeeper" target="_blank" rel="noopener">Doorkeeper</a>を使ったoauthの仕組みでプラットフォーム側でパスワード変更の処理を書いててパスワード変更しても現在ログイン状態のユーザーがログアウトされなくて久しぶりにどっぷりハマったのでメモ。</p>
-<script async src="//pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script>    
-<p><ins class="adsbygoogle"    
-style="display:block; text-align:center;"    
-data-ad-layout="in-article"    
-data-ad-format="fluid"    
-data-ad-client="ca-pub-7039502723411845"    
-data-ad-slot="8206045005"></ins></p>
-<script>    
-     (adsbygoogle = window.adsbygoogle || []).push({});    
-</script>    
 <p>セッションストアであるredisを見ると同じユーザーで二つのブラウザでログインすると２つ違うsession keyで保持されている。<br>
 このセッションの中身は</p>
 <p>一つ目はwarden key(そのままだとユーザID)<br>

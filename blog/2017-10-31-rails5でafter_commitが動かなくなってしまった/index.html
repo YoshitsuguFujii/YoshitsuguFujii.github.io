@@ -170,16 +170,6 @@ railsのモデルデータに変更が加えられたらelasticsearchのデー�
 </div>
 </div><p>Rails5.1.4にしたら設定したcallbackが走らなくなってしまいました。<br>
 困っている人結構いるような気がするんですがどうなんでしょうかね。</p>
-<script async src="//pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script>    
-<p><ins class="adsbygoogle"  
-style="display:block; text-align:center;"  
-data-ad-layout="in-article"  
-data-ad-format="fluid"  
-data-ad-client="ca-pub-7039502723411845"  
-data-ad-slot="8206045005"></ins></p>
-<script>  
-     (adsbygoogle = window.adsbygoogle || []).push({});  
-</script>  
 <p>onオプションをつけると動かなくて外すと動きます。<br>
 どうもcallbackが処理される過程の
 <a href="https://apidock.com/rails/v4.0.2/ActiveRecord/Transactions/transaction_include_any_action%3F" target="_blank" rel="noopener">transaction_include_any_action?</a>によるどの操作(insert, update, destroy)での更新かとonオプションによる一致が正常に判定されず動かないようです。<br>

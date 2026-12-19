@@ -161,16 +161,6 @@
 <a href="https://t.co/Fqt42F1M3H" target="_blank" rel="noopener">What is the best way to emulate <code>around_filter</code> when using Grape?</a>のようにgrapeのbeforeとafterを使って設定するのが定石な気がしますが。<br>
 
 <a href="https://github.com/milkcocoa/grape-jbuilder" target="_blank" rel="noopener">grape-jbuilder</a>でjbuilderの中で書いた日付がbeforeで設定したtimezoneで表示してくれなかったので対応しました。</p>
-<script async src="//pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script>
-<p><ins class="adsbygoogle"
-style="display:block; text-align:center;"
-data-ad-layout="in-article"
-data-ad-format="fluid"
-data-ad-client="ca-pub-7039502723411845"
-data-ad-slot="8206045005"></ins></p>
-<script>
-     (adsbygoogle = window.adsbygoogle || []).push({});
-</script>
 <p>grapeのendpoint(controllerでいうactionみたいな)で返すとtimezoneが考慮されていますが、jbuilderの中では考慮されていないっぽい。<br>
 before -&gt; grapeのendpointの処理 -&gt; after -&gt; jbuilderのrender<br>
 という順番で動いているからですね。</p>
