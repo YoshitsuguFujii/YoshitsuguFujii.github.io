@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Herdr on なんとなく日々徒然と</title>
+    <link>https://yoshitsugufujii.github.io/tags/herdr/</link>
+    <description>Recent content in Herdr on なんとなく日々徒然と</description>
+    <generator>Hugo</generator>
+    <language>ja</language>
+    <lastBuildDate>Sun, 20 Dec 2026 11:00:00 +0900</lastBuildDate>
+    <atom:link href="https://yoshitsugufujii.github.io/tags/herdr/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>AIと共同で使えるターミナルの付箋が欲しくてherdr-memoを作った</title>
+      <link>https://yoshitsugufujii.github.io/blog/2026-12-20-herdr-memo/</link>
+      <pubDate>Sun, 20 Dec 2026 11:00:00 +0900</pubDate>
+      <guid>https://yoshitsugufujii.github.io/blog/2026-12-20-herdr-memo/</guid>
+      <description>&lt;p&gt;Coding Agentで作業していると、セッションに紐づく情報をメモしておきたい場面が何度かあります。&lt;/p&gt;&#xA;&lt;p&gt;さらに自分のメモだけじゃなくて、AIもそのメモを使えるようにして、共同でセッションの情報を管理できるメモがあるといいのでは？&#xA;と思って作りました。&lt;/p&gt;</description>
+    </item>
+  </channel>
+</rss>

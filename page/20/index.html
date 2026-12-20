@@ -143,6 +143,45 @@
 
 <header>
   <h1 class="entry-title">
+    <a href="https://yoshitsugufujii.github.io/blog/2015-04-22-rails%E3%81%A7bootstrap-datetimepicker%E3%82%92%E6%97%A5%E6%9C%AC%E8%AA%9E%E5%8C%96%E3%81%97%E3%81%A4%E3%81%A4%E5%B0%8E%E5%85%A5with-rails-assets/">Railsでbootstrap datetimepickerを日本語化しつつ導入(with rails assets)</a>
+  </h1>
+  <p class="meta"><span class="articleDate">Apr 22th, 2015</span>
+    
+    
+      <span class="tags">
+        
+      </span>
+    
+
+    
+  </p>
+</header>
+
+          
+            <p><p>普段はよく
+<a href="https://github.com/eternicode/bootstrap-datepicker" target="_blank" rel="noopener">bootstrap-datepicker</a>を使うのですが、
+今回の案件では時刻まで絞り込みたいというお話だったのでdatetimepickerを導入してみました。</p>
+<p>こちらを使います。かなり高機能な上に日本語化まで対応できる優れもの。<br>
+
+<a href="http://eonasdan.github.io/bootstrap-datetimepicker/" target="_blank" rel="noopener">Eonasdan/bootstrap-datetimepicker</a></p>
+<p>デモを見るだけでもワクワクしますね。<br>
+
+<a href="http://eonasdan.github.io/bootstrap-datetimepicker/Installing/" target="_blank" rel="noopener">入れ方</a>もたくさん用意されていていいですね。<br>
+今回もrails-assetsで導入します。</p></p>
+            
+              <footer>
+                <a href="https://yoshitsugufujii.github.io/blog/2015-04-22-rails%E3%81%A7bootstrap-datetimepicker%E3%82%92%E6%97%A5%E6%9C%AC%E8%AA%9E%E5%8C%96%E3%81%97%E3%81%A4%E3%81%A4%E5%B0%8E%E5%85%A5with-rails-assets/" rel="full-article">続き →</a>
+              </footer>
+            
+          
+        </article>
+        
+        <article>
+          
+          
+
+<header>
+  <h1 class="entry-title">
     <a href="https://yoshitsugufujii.github.io/blog/2015-04-20-peco%E3%81%A7ctrl-j%E3%81%A8ctrl-k%E3%81%A7%E4%B8%8A%E4%B8%8B%E7%A7%BB%E5%8B%95/">pecoでctrl&#43;jとctrl&#43;kで上下移動</a>
   </h1>
   <p class="meta"><span class="articleDate">Apr 20th, 2015</span>
@@ -518,51 +557,6 @@
           
         </article>
         
-        <article>
-          
-          
-
-<header>
-  <h1 class="entry-title">
-    <a href="https://yoshitsugufujii.github.io/blog/2015-03-12-%E9%96%8B%E7%99%BA%E7%92%B0%E5%A2%83development%E3%81%A7%E5%95%8F%E9%A1%8C%E3%81%AA%E3%81%8B%E3%81%A3%E3%81%9F%E3%81%AE%E3%81%ABdeploy%E3%81%97%E3%82%88%E3%81%86%E3%81%A8%E3%81%97%E3%81%9F%E3%82%89precompile%E3%81%A7%E3%81%93%E3%81%91%E3%82%8B/">開発環境(development)で問題なかったのにdeployしようとしたらprecompileでこける。</a>
-  </h1>
-  <p class="meta"><span class="articleDate">Mar 12th, 2015</span>
-    
-    
-      <span class="tags">
-        
-      </span>
-    
-
-    
-  </p>
-</header>
-
-          
-            <p><div class="highlight"><div class="chroma">
-<table class="lntable"><tr><td class="lntd">
-<pre tabindex="0" class="chroma"><code><span class="lnt">1
-</span><span class="lnt">2
-</span><span class="lnt">3
-</span><span class="lnt">4
-</span></code></pre></td>
-<td class="lntd">
-<pre tabindex="0" class="chroma"><code class="language-gdscript3" data-lang="gdscript3"><span class="line"><span class="cl"><span class="n">rake</span> <span class="n">aborted</span><span class="o">!</span>
-</span></span><span class="line"><span class="cl"><span class="n">Sass</span><span class="p">::</span><span class="n">SyntaxError</span><span class="p">:</span> <span class="n">Invalid</span> <span class="n">CSS</span> <span class="n">after</span> <span class="s2">&#34;...idth: Infinity%&#34;</span><span class="p">:</span> <span class="n">expected</span> <span class="n">expression</span> <span class="p">(</span><span class="n">e</span><span class="o">.</span><span class="n">g</span><span class="o">.</span> <span class="mi">1</span><span class="n">px</span><span class="p">,</span> <span class="n">bold</span><span class="p">),</span> <span class="n">was</span> <span class="s2">&#34;; }&#34;</span>
-</span></span><span class="line"><span class="cl">  <span class="p">(</span><span class="ow">in</span> <span class="o">/</span><span class="k">var</span><span class="o">/</span><span class="n">www</span><span class="o">/</span><span class="n">hogehoge</span><span class="o">/</span><span class="n">app</span><span class="o">/</span><span class="n">assets</span><span class="o">/</span><span class="n">stylesheets</span><span class="o">/</span><span class="n">fuga</span><span class="o">/</span><span class="n">fuga</span><span class="o">.</span><span class="n">css</span><span class="o">.</span><span class="n">scss</span><span class="p">)</span>
-</span></span><span class="line"><span class="cl"><span class="p">(</span><span class="n">sass</span><span class="p">):</span><span class="mi">12</span>
-</span></span></code></pre></td></tr></table>
-</div>
-</div><p>見た目にも問題なさそうだし、念のため
-<a href="https://github.com/causes/scss-lint" target="_blank" rel="noopener">scss-lint</a>とかも通してみたけど問題なさそう。</p></p>
-            
-              <footer>
-                <a href="https://yoshitsugufujii.github.io/blog/2015-03-12-%E9%96%8B%E7%99%BA%E7%92%B0%E5%A2%83development%E3%81%A7%E5%95%8F%E9%A1%8C%E3%81%AA%E3%81%8B%E3%81%A3%E3%81%9F%E3%81%AE%E3%81%ABdeploy%E3%81%97%E3%82%88%E3%81%86%E3%81%A8%E3%81%97%E3%81%9F%E3%82%89precompile%E3%81%A7%E3%81%93%E3%81%91%E3%82%8B/" rel="full-article">続き →</a>
-              </footer>
-            
-          
-        </article>
-        
       
       
       
@@ -740,10 +734,16 @@
           
             
               <li class="post">
-                <a href="/blog/2026-12-19-mdpeek/">AIが生成するMarkdownを読むのが辛くてmdpeekを作った</a>
+                <a href="/blog/2026-12-20-herdr-memo/">AIと共同で使えるターミナルの付箋が欲しくてherdr-memoを作った</a>
               </li>
             
           
+            
+          
+            
+              <li class="post">
+                <a href="/blog/2026-12-19-mdpeek/">AIが生成するMarkdownを読むのが辛くてmdpeekを作った</a>
+              </li>
             
           
             
@@ -755,12 +755,6 @@
             
               <li class="post">
                 <a href="/blog/2025-10-21-rails%E3%82%92%E4%BD%BF%E3%81%A3%E3%81%9F%E9%96%8B%E7%99%BA%E3%81%A7%E6%9C%AC%E5%BD%93%E3%81%AB%E5%A4%A7%E4%BA%8B%E3%81%AA%E3%82%82%E3%81%AE/">Railsを使った開発で本当に大事なもの</a>
-              </li>
-            
-          
-            
-              <li class="post">
-                <a href="/blog/2025-02-09-rspec%E3%81%A7seed%E3%83%87%E3%83%BC%E3%82%BF%E3%82%92%E4%BD%BF%E3%81%86%E3%81%93%E3%81%A8/">Rspecでseedデータを使うこと</a>
               </li>
             
           

@@ -143,6 +143,51 @@
 
 <header>
   <h1 class="entry-title">
+    <a href="https://yoshitsugufujii.github.io/blog/2015-03-12-%E9%96%8B%E7%99%BA%E7%92%B0%E5%A2%83development%E3%81%A7%E5%95%8F%E9%A1%8C%E3%81%AA%E3%81%8B%E3%81%A3%E3%81%9F%E3%81%AE%E3%81%ABdeploy%E3%81%97%E3%82%88%E3%81%86%E3%81%A8%E3%81%97%E3%81%9F%E3%82%89precompile%E3%81%A7%E3%81%93%E3%81%91%E3%82%8B/">開発環境(development)で問題なかったのにdeployしようとしたらprecompileでこける。</a>
+  </h1>
+  <p class="meta"><span class="articleDate">Mar 12th, 2015</span>
+    
+    
+      <span class="tags">
+        
+      </span>
+    
+
+    
+  </p>
+</header>
+
+          
+            <p><div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span><span class="lnt">2
+</span><span class="lnt">3
+</span><span class="lnt">4
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-gdscript3" data-lang="gdscript3"><span class="line"><span class="cl"><span class="n">rake</span> <span class="n">aborted</span><span class="o">!</span>
+</span></span><span class="line"><span class="cl"><span class="n">Sass</span><span class="p">::</span><span class="n">SyntaxError</span><span class="p">:</span> <span class="n">Invalid</span> <span class="n">CSS</span> <span class="n">after</span> <span class="s2">&#34;...idth: Infinity%&#34;</span><span class="p">:</span> <span class="n">expected</span> <span class="n">expression</span> <span class="p">(</span><span class="n">e</span><span class="o">.</span><span class="n">g</span><span class="o">.</span> <span class="mi">1</span><span class="n">px</span><span class="p">,</span> <span class="n">bold</span><span class="p">),</span> <span class="n">was</span> <span class="s2">&#34;; }&#34;</span>
+</span></span><span class="line"><span class="cl">  <span class="p">(</span><span class="ow">in</span> <span class="o">/</span><span class="k">var</span><span class="o">/</span><span class="n">www</span><span class="o">/</span><span class="n">hogehoge</span><span class="o">/</span><span class="n">app</span><span class="o">/</span><span class="n">assets</span><span class="o">/</span><span class="n">stylesheets</span><span class="o">/</span><span class="n">fuga</span><span class="o">/</span><span class="n">fuga</span><span class="o">.</span><span class="n">css</span><span class="o">.</span><span class="n">scss</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl"><span class="p">(</span><span class="n">sass</span><span class="p">):</span><span class="mi">12</span>
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p>見た目にも問題なさそうだし、念のため
+<a href="https://github.com/causes/scss-lint" target="_blank" rel="noopener">scss-lint</a>とかも通してみたけど問題なさそう。</p></p>
+            
+              <footer>
+                <a href="https://yoshitsugufujii.github.io/blog/2015-03-12-%E9%96%8B%E7%99%BA%E7%92%B0%E5%A2%83development%E3%81%A7%E5%95%8F%E9%A1%8C%E3%81%AA%E3%81%8B%E3%81%A3%E3%81%9F%E3%81%AE%E3%81%ABdeploy%E3%81%97%E3%82%88%E3%81%86%E3%81%A8%E3%81%97%E3%81%9F%E3%82%89precompile%E3%81%A7%E3%81%93%E3%81%91%E3%82%8B/" rel="full-article">続き →</a>
+              </footer>
+            
+          
+        </article>
+        
+        <article>
+          
+          
+
+<header>
+  <h1 class="entry-title">
     <a href="https://yoshitsugufujii.github.io/blog/2015-03-10-githubpage%E3%81%AB%E7%A7%BB%E8%A1%8C%E3%81%97%E3%81%BE%E3%81%97%E3%81%9F/">GithubPageに移行しました</a>
   </h1>
   <p class="meta"><span class="articleDate">Mar 10th, 2015</span>
@@ -660,86 +705,6 @@ pkg.use  _shared  _strings = true<br>
           
         </article>
         
-        <article>
-          
-          
-
-<header>
-  <h1 class="entry-title">
-    <a href="https://yoshitsugufujii.github.io/blog/2014-12-17-axlsx%E3%81%A7excel%E3%83%95%E3%82%A1%E3%82%A4%E3%83%AB%E3%82%92cell%E5%8D%98%E4%BD%8D%E3%81%A7protection%E3%82%92%E3%81%97%E3%81%9F%E8%A9%B1/">AxlsxでExcelファイルをcell単位でprotectionをした話</a>
-  </h1>
-  <p class="meta"><span class="articleDate">Dec 17th, 2014</span>
-    
-    
-      <span class="tags">
-        
-      </span>
-    
-
-    
-  </p>
-</header>
-
-          
-            <p><p>Axlsxでエクセルと戯れる日々です。<br>
-2シート目とかにマスタデータを保持しておいて、1シート目でプルダウンでマスタデータを選ばせたりしています。<br>
-変更できないように2シート目はシート全体を保護しております。</p>
-<p>今日はAxlsxでセルの保護をしたお話です。</p>
-<p>これググっても全然出てきませんでした。</p>
-<p>結論から言うとこれでできます。</p>
-<div class="highlight"><div class="chroma">
-<table class="lntable"><tr><td class="lntd">
-<pre tabindex="0" class="chroma"><code><span class="lnt"> 1
-</span><span class="lnt"> 2
-</span><span class="lnt"> 3
-</span><span class="lnt"> 4
-</span><span class="lnt"> 5
-</span><span class="lnt"> 6
-</span><span class="lnt"> 7
-</span><span class="lnt"> 8
-</span><span class="lnt"> 9
-</span><span class="lnt">10
-</span><span class="lnt">11
-</span><span class="lnt">12
-</span><span class="lnt">13
-</span><span class="lnt">14
-</span><span class="lnt">15
-</span></code></pre></td>
-<td class="lntd">
-<pre tabindex="0" class="chroma"><code class="language-ruby" data-lang="ruby"><span class="line"><span class="cl"><span class="nb">require</span> <span class="s1">&#39;axlsx&#39;</span>
-</span></span><span class="line"><span class="cl"><span class="nb">require</span> <span class="s2">&#34;securerandom&#34;</span>
-</span></span><span class="line"><span class="cl">
-</span></span><span class="line"><span class="cl"><span class="n">package</span> <span class="o">=</span> <span class="no">Axlsx</span><span class="o">::</span><span class="no">Package</span><span class="o">.</span><span class="n">new</span>
-</span></span><span class="line"><span class="cl"><span class="n">sheet</span> <span class="o">=</span> <span class="n">package</span><span class="o">.</span><span class="n">workbook</span><span class="o">.</span><span class="n">add_worksheet</span><span class="p">(</span><span class="nb">name</span><span class="p">:</span> <span class="s1">&#39;lists&#39;</span><span class="p">)</span>
-</span></span><span class="line"><span class="cl"><span class="n">sheet</span><span class="o">.</span><span class="n">sheet_protection</span><span class="o">.</span><span class="n">password</span> <span class="o">=</span> <span class="no">SecureRandom</span><span class="o">.</span><span class="n">uuid</span>
-</span></span><span class="line"><span class="cl"><span class="n">locked</span> <span class="o">=</span> <span class="n">package</span><span class="o">.</span><span class="n">workbook</span><span class="o">.</span><span class="n">styles</span><span class="o">.</span><span class="n">add_style</span> <span class="ss">:locked</span> <span class="o">=&gt;</span> <span class="kp">true</span>
-</span></span><span class="line"><span class="cl"><span class="n">unlocked</span> <span class="o">=</span> <span class="n">package</span><span class="o">.</span><span class="n">workbook</span><span class="o">.</span><span class="n">styles</span><span class="o">.</span><span class="n">add_style</span> <span class="ss">:locked</span> <span class="o">=&gt;</span> <span class="kp">false</span>
-</span></span><span class="line"><span class="cl">
-</span></span><span class="line"><span class="cl"><span class="n">sheet</span><span class="o">.</span><span class="n">add_row</span><span class="p">(</span><span class="o">[</span><span class="s1">&#39;品名&#39;</span><span class="p">,</span> <span class="s1">&#39;単価&#39;</span><span class="p">,</span> <span class="s1">&#39;数量&#39;</span><span class="p">,</span> <span class="s1">&#39;計&#39;</span><span class="o">]</span><span class="p">,</span> <span class="ss">style</span><span class="p">:</span> <span class="n">unlocked</span> <span class="p">)</span>
-</span></span><span class="line"><span class="cl"><span class="n">sheet</span><span class="o">.</span><span class="n">add_row</span><span class="p">(</span><span class="o">[</span><span class="s1">&#39;にんじん&#39;</span><span class="p">,</span>    <span class="mi">80</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span>      <span class="s1">&#39;=B2*C2&#39;</span><span class="o">]</span><span class="p">,</span> <span class="ss">style</span><span class="p">:</span> <span class="n">unlocked</span><span class="p">)</span>
-</span></span><span class="line"><span class="cl">
-</span></span><span class="line"><span class="cl"><span class="n">sheet</span><span class="o">.</span><span class="n">rows</span><span class="o">[</span><span class="mi">0</span><span class="o">].</span><span class="n">cells</span><span class="o">[</span><span class="mi">0</span><span class="o">].</span><span class="n">style</span> <span class="o">=</span> <span class="n">locked</span> <span class="c1"># A1をロック(lock cell =&gt; A1)</span>
-</span></span><span class="line"><span class="cl">
-</span></span><span class="line"><span class="cl"><span class="n">package</span><span class="o">.</span><span class="n">serialize</span><span class="p">(</span><span class="s1">&#39;test.xlsx&#39;</span><span class="p">)</span>
-</span></span></code></pre></td></tr></table>
-</div>
-</div><p>この答えの出し方が最終的にRubyのことはRubyに聞くという方式で解決したのですが、<br>
-この解決の仕方がRubyエンジニアっぽいなと思ったのでどうやってこの結論に辿り着いたかダラダラ書こうかと思います。</p>
-<p>まずセルの保護をしたいという要件がありました。<br>
-コピペエンジニアの端くれとしてまずはググります。</p>
-<p>行単位のロックのお話は見つけましたが、セルの保護ではいい結果がありません。<br>
-
-<a href="http://stackoverflow.com/questions/19051049/how-do-i-protect-header-rows-but-allow-to-enter-new-rows-using-axlsx" target="_blank" rel="noopener">ruby on rails 3 - How do I protect header rows but allow to enter new
-rows using AXLSX? - Stack
-Overflow</a></p></p>
-            
-              <footer>
-                <a href="https://yoshitsugufujii.github.io/blog/2014-12-17-axlsx%E3%81%A7excel%E3%83%95%E3%82%A1%E3%82%A4%E3%83%AB%E3%82%92cell%E5%8D%98%E4%BD%8D%E3%81%A7protection%E3%82%92%E3%81%97%E3%81%9F%E8%A9%B1/" rel="full-article">続き →</a>
-              </footer>
-            
-          
-        </article>
-        
       
       
       
@@ -917,10 +882,16 @@ Overflow</a></p></p>
           
             
               <li class="post">
-                <a href="/blog/2026-12-19-mdpeek/">AIが生成するMarkdownを読むのが辛くてmdpeekを作った</a>
+                <a href="/blog/2026-12-20-herdr-memo/">AIと共同で使えるターミナルの付箋が欲しくてherdr-memoを作った</a>
               </li>
             
           
+            
+          
+            
+              <li class="post">
+                <a href="/blog/2026-12-19-mdpeek/">AIが生成するMarkdownを読むのが辛くてmdpeekを作った</a>
+              </li>
             
           
             
@@ -932,12 +903,6 @@ Overflow</a></p></p>
             
               <li class="post">
                 <a href="/blog/2025-10-21-rails%E3%82%92%E4%BD%BF%E3%81%A3%E3%81%9F%E9%96%8B%E7%99%BA%E3%81%A7%E6%9C%AC%E5%BD%93%E3%81%AB%E5%A4%A7%E4%BA%8B%E3%81%AA%E3%82%82%E3%81%AE/">Railsを使った開発で本当に大事なもの</a>
-              </li>
-            
-          
-            
-              <li class="post">
-                <a href="/blog/2025-02-09-rspec%E3%81%A7seed%E3%83%87%E3%83%BC%E3%82%BF%E3%82%92%E4%BD%BF%E3%81%86%E3%81%93%E3%81%A8/">Rspecでseedデータを使うこと</a>
               </li>
             
           

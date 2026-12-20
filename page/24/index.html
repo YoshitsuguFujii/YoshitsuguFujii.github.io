@@ -143,6 +143,41 @@
 
 <header>
   <h1 class="entry-title">
+    <a href="https://yoshitsugufujii.github.io/blog/2013-12-06-%E8%A4%87%E6%95%B0%E9%81%B8%E6%8A%9E%E3%81%AEselect%E3%83%9C%E3%83%83%E3%82%AF%E3%82%B9%E3%81%AE%E5%80%A4%E3%82%92coffeescript%E3%81%A7%E5%8F%96%E3%82%8A%E5%87%BA%E3%81%97%E3%81%A6%E3%81%BF%E3%82%8B/">複数選択のselectボックスの値をcoffeescriptで取り出してみる</a>
+  </h1>
+  <p class="meta"><span class="articleDate">Dec 6th, 2013</span>
+    
+    
+      <span class="tags">
+        
+      </span>
+    
+
+    
+  </p>
+</header>
+
+          
+            <p><p>1行で書けてすっきり。</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-ruby" data-lang="ruby"><span class="line"><span class="cl"><span class="n">values</span> <span class="o">=</span> <span class="p">(</span><span class="n">option</span><span class="o">.</span><span class="n">value</span> <span class="k">for</span> <span class="n">option</span> <span class="k">in</span> <span class="n">document</span><span class="o">.</span><span class="n">getElementsByName</span><span class="p">(</span><span class="s2">&#34;multi-select&#34;</span><span class="p">)</span> <span class="k">when</span> <span class="n">option</span><span class="o">.</span><span class="n">selected</span><span class="p">)</span>
+</span></span></code></pre></td></tr></table>
+</div>
+</div></p>
+            
+          
+        </article>
+        
+        <article>
+          
+          
+
+<header>
+  <h1 class="entry-title">
     <a href="https://yoshitsugufujii.github.io/blog/2013-11-29-%E8%A8%80%E8%AA%9E%E6%AF%8E%E3%81%AB%E7%95%B0%E3%81%AA%E3%82%8B%E3%83%87%E3%83%90%E3%83%83%E3%82%B0%E6%96%87%E3%82%92%E6%8C%BF%E5%85%A5/">言語毎に異なるデバッグ文を挿入</a>
   </h1>
   <p class="meta"><span class="articleDate">Nov 29th, 2013</span>
@@ -765,51 +800,6 @@ How to fix libv8 error from Gemfile on Mavericks?<br>
           
         </article>
         
-        <article>
-          
-          
-
-<header>
-  <h1 class="entry-title">
-    <a href="https://yoshitsugufujii.github.io/blog/2013-10-18-find_by%E3%81%AE%E3%82%88%E3%81%86%E3%81%AA%E3%83%80%E3%82%A4%E3%83%8A%E3%83%9F%E3%83%83%E3%82%AF%E3%83%95%E3%82%A1%E3%82%A4%E3%83%B3%E3%83%80%E3%81%A7%E4%BE%8B%E5%A4%96/">find_byのようなダイナミックファインダで例外</a>
-  </h1>
-  <p class="meta"><span class="articleDate">Oct 18th, 2013</span>
-    
-    
-      <span class="tags">
-        
-      </span>
-    
-
-    
-  </p>
-</header>
-
-          
-            <p><p>find  _byのようなダイナミックファインダで例外<br>
-びっくりまーくつければいいみたいです。</p>
-<div class="highlight"><div class="chroma">
-<table class="lntable"><tr><td class="lntd">
-<pre tabindex="0" class="chroma"><code><span class="lnt">1
-</span></code></pre></td>
-<td class="lntd">
-<pre tabindex="0" class="chroma"><code class="language-ruby" data-lang="ruby"><span class="line"><span class="cl"><span class="no">Prefecture</span><span class="o">.</span><span class="n">find_by_name!</span><span class="p">(</span><span class="s2">&#34;存在しない件&#34;</span> <span class="p">)</span> <span class="c1"># =&gt; ActiveRecord::RecordNotFound</span>
-</span></span></code></pre></td></tr></table>
-</div>
-</div><p>rails4ではこうかな</p>
-<div class="highlight"><div class="chroma">
-<table class="lntable"><tr><td class="lntd">
-<pre tabindex="0" class="chroma"><code><span class="lnt">1
-</span></code></pre></td>
-<td class="lntd">
-<pre tabindex="0" class="chroma"><code class="language-ruby" data-lang="ruby"><span class="line"><span class="cl"><span class="no">Prefecture</span><span class="o">.</span><span class="n">find_by!</span><span class="p">(</span><span class="nb">name</span><span class="p">:</span> <span class="s2">&#34;存在しない件&#34;</span><span class="p">)</span> 
-</span></span></code></pre></td></tr></table>
-</div>
-</div></p>
-            
-          
-        </article>
-        
       
       
       
@@ -987,10 +977,16 @@ How to fix libv8 error from Gemfile on Mavericks?<br>
           
             
               <li class="post">
-                <a href="/blog/2026-12-19-mdpeek/">AIが生成するMarkdownを読むのが辛くてmdpeekを作った</a>
+                <a href="/blog/2026-12-20-herdr-memo/">AIと共同で使えるターミナルの付箋が欲しくてherdr-memoを作った</a>
               </li>
             
           
+            
+          
+            
+              <li class="post">
+                <a href="/blog/2026-12-19-mdpeek/">AIが生成するMarkdownを読むのが辛くてmdpeekを作った</a>
+              </li>
             
           
             
@@ -1002,12 +998,6 @@ How to fix libv8 error from Gemfile on Mavericks?<br>
             
               <li class="post">
                 <a href="/blog/2025-10-21-rails%E3%82%92%E4%BD%BF%E3%81%A3%E3%81%9F%E9%96%8B%E7%99%BA%E3%81%A7%E6%9C%AC%E5%BD%93%E3%81%AB%E5%A4%A7%E4%BA%8B%E3%81%AA%E3%82%82%E3%81%AE/">Railsを使った開発で本当に大事なもの</a>
-              </li>
-            
-          
-            
-              <li class="post">
-                <a href="/blog/2025-02-09-rspec%E3%81%A7seed%E3%83%87%E3%83%BC%E3%82%BF%E3%82%92%E4%BD%BF%E3%81%86%E3%81%93%E3%81%A8/">Rspecでseedデータを使うこと</a>
               </li>
             
           

@@ -143,6 +143,51 @@
 
 <header>
   <h1 class="entry-title">
+    <a href="https://yoshitsugufujii.github.io/blog/2013-10-18-find_by%E3%81%AE%E3%82%88%E3%81%86%E3%81%AA%E3%83%80%E3%82%A4%E3%83%8A%E3%83%9F%E3%83%83%E3%82%AF%E3%83%95%E3%82%A1%E3%82%A4%E3%83%B3%E3%83%80%E3%81%A7%E4%BE%8B%E5%A4%96/">find_byのようなダイナミックファインダで例外</a>
+  </h1>
+  <p class="meta"><span class="articleDate">Oct 18th, 2013</span>
+    
+    
+      <span class="tags">
+        
+      </span>
+    
+
+    
+  </p>
+</header>
+
+          
+            <p><p>find  _byのようなダイナミックファインダで例外<br>
+びっくりまーくつければいいみたいです。</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-ruby" data-lang="ruby"><span class="line"><span class="cl"><span class="no">Prefecture</span><span class="o">.</span><span class="n">find_by_name!</span><span class="p">(</span><span class="s2">&#34;存在しない件&#34;</span> <span class="p">)</span> <span class="c1"># =&gt; ActiveRecord::RecordNotFound</span>
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p>rails4ではこうかな</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-ruby" data-lang="ruby"><span class="line"><span class="cl"><span class="no">Prefecture</span><span class="o">.</span><span class="n">find_by!</span><span class="p">(</span><span class="nb">name</span><span class="p">:</span> <span class="s2">&#34;存在しない件&#34;</span><span class="p">)</span> 
+</span></span></code></pre></td></tr></table>
+</div>
+</div></p>
+            
+          
+        </article>
+        
+        <article>
+          
+          
+
+<header>
+  <h1 class="entry-title">
     <a href="https://yoshitsugufujii.github.io/blog/2013-10-17-%E5%85%A8%E3%83%A2%E3%83%87%E3%83%AB%E3%81%8B%E3%82%89%E7%89%B9%E5%AE%9A%E3%81%AE%E5%88%97%E3%82%92%E6%8C%81%E3%81%A4%E3%83%A2%E3%83%87%E3%83%AB%E3%82%92%E6%8A%BD%E5%87%BA/">全モデルから特定の列を持つモデルを抽出</a>
   </h1>
   <p class="meta"><span class="articleDate">Oct 17th, 2013</span>
@@ -685,37 +730,6 @@ bundle config &ndash;global キー　値で設定できる。</p>
           
         </article>
         
-        <article>
-          
-          
-
-<header>
-  <h1 class="entry-title">
-    <a href="https://yoshitsugufujii.github.io/blog/2013-05-23-padrino%E3%81%A7%E3%82%B3%E3%83%B3%E3%83%88%E3%83%AD%E3%83%BC%E3%83%A9%E5%90%8D%E3%81%A8%E3%82%A2%E3%82%AF%E3%82%B7%E3%83%A7%E3%83%B3%E5%90%8D/">padrinoでコントローラ名とアクション名</a>
-  </h1>
-  <p class="meta"><span class="articleDate">May 23th, 2013</span>
-    
-    
-      <span class="tags">
-        
-      </span>
-    
-
-    
-  </p>
-</header>
-
-          
-            <p><p>sinatraもよくわからないのに、padrino触ってます。</p>
-<p>コントローラ名とアクション名はこうやったら取れんじゃないかと</p>
-<p>コントローラ名<br>
-request.controller.to  _s</p>
-<p>アクション名<br>
-request.action.to  _s</p></p>
-            
-          
-        </article>
-        
       
       
       
@@ -893,10 +907,16 @@ request.action.to  _s</p></p>
           
             
               <li class="post">
-                <a href="/blog/2026-12-19-mdpeek/">AIが生成するMarkdownを読むのが辛くてmdpeekを作った</a>
+                <a href="/blog/2026-12-20-herdr-memo/">AIと共同で使えるターミナルの付箋が欲しくてherdr-memoを作った</a>
               </li>
             
           
+            
+          
+            
+              <li class="post">
+                <a href="/blog/2026-12-19-mdpeek/">AIが生成するMarkdownを読むのが辛くてmdpeekを作った</a>
+              </li>
             
           
             
@@ -908,12 +928,6 @@ request.action.to  _s</p></p>
             
               <li class="post">
                 <a href="/blog/2025-10-21-rails%E3%82%92%E4%BD%BF%E3%81%A3%E3%81%9F%E9%96%8B%E7%99%BA%E3%81%A7%E6%9C%AC%E5%BD%93%E3%81%AB%E5%A4%A7%E4%BA%8B%E3%81%AA%E3%82%82%E3%81%AE/">Railsを使った開発で本当に大事なもの</a>
-              </li>
-            
-          
-            
-              <li class="post">
-                <a href="/blog/2025-02-09-rspec%E3%81%A7seed%E3%83%87%E3%83%BC%E3%82%BF%E3%82%92%E4%BD%BF%E3%81%86%E3%81%93%E3%81%A8/">Rspecでseedデータを使うこと</a>
               </li>
             
           

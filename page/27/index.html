@@ -143,6 +143,90 @@
 
 <header>
   <h1 class="entry-title">
+    <a href="https://yoshitsugufujii.github.io/blog/2013-02-22-ruby-1.9.3-p385%E5%85%A5%E3%82%8C%E3%81%9F%E3%82%89libyaml%E5%85%A5%E3%82%8C%E3%81%A6%E3%81%A8%E8%A8%80%E3%82%8F%E3%82%8C%E3%81%A6%E3%81%97%E3%81%BE%E3%81%A3%E3%81%9F/">ruby-1.9.3-p385入れたら、libyaml入れてと言われてしまった。</a>
+  </h1>
+  <p class="meta"><span class="articleDate">Feb 22th, 2013</span>
+    
+    
+      <span class="tags">
+        
+      </span>
+    
+
+    
+  </p>
+</header>
+
+          
+            <p><p>ruby-1.9.3-p385入れた。<br>
+なんかしたら以下のwarningが出た。</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span><span class="lnt">2
+</span><span class="lnt">3
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-ruby" data-lang="ruby"><span class="line"><span class="cl"><span class="sr">/Users/use</span><span class="n">r_name</span><span class="o">/.</span><span class="n">rvm</span><span class="o">/</span><span class="n">rubies</span><span class="o">/</span><span class="n">ruby</span><span class="o">-</span><span class="mi">1</span><span class="o">.</span><span class="mi">9</span><span class="o">.</span><span class="mi">3</span><span class="o">-</span><span class="n">p385</span><span class="o">/</span><span class="n">lib</span><span class="o">/</span><span class="n">ruby</span><span class="o">/</span><span class="mi">1</span><span class="o">.</span><span class="mi">9</span><span class="o">.</span><span class="mi">1</span><span class="o">/</span><span class="n">yaml</span><span class="o">.</span><span class="n">rb</span><span class="p">:</span><span class="mi">56</span><span class="ss">:in</span> <span class="sb">`&lt;top (required)&gt;&#39;:
+</span></span></span><span class="line"><span class="cl"><span class="sb">It seems your ruby installation is missing psych (for YAML output).
+</span></span></span><span class="line"><span class="cl"><span class="sb">To eliminate this warning, please install libyaml and reinstall your ruby.
+</span></span></span></code></pre></td></tr></table>
+</div>
+</div><p>むむむ。<br>
+素直に入れる</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt"> 1
+</span><span class="lnt"> 2
+</span><span class="lnt"> 3
+</span><span class="lnt"> 4
+</span><span class="lnt"> 5
+</span><span class="lnt"> 6
+</span><span class="lnt"> 7
+</span><span class="lnt"> 8
+</span><span class="lnt"> 9
+</span><span class="lnt">10
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-ruby" data-lang="ruby"><span class="line"><span class="cl"><span class="n">rvm</span> <span class="n">pkg</span> <span class="n">install</span> <span class="n">libyaml</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="no">Fetching</span> <span class="n">yaml</span><span class="o">-</span><span class="mi">0</span><span class="o">.</span><span class="mi">1</span><span class="o">.</span><span class="mi">4</span><span class="o">.</span><span class="n">tar</span><span class="o">.</span><span class="n">gz</span> <span class="n">to</span> <span class="sr">/Users/use</span><span class="n">r_name</span><span class="o">/.</span><span class="n">rvm</span><span class="o">/</span><span class="n">archives</span>
+</span></span><span class="line"><span class="cl"><span class="no">Extracting</span> <span class="n">yaml</span> <span class="n">to</span> <span class="sr">/Users/use</span><span class="n">r_name</span><span class="o">/.</span><span class="n">rvm</span><span class="o">/</span><span class="n">src</span><span class="o">/</span><span class="n">yaml</span><span class="o">-</span><span class="mi">0</span><span class="o">.</span><span class="mi">1</span><span class="o">.</span><span class="mi">4</span>
+</span></span><span class="line"><span class="cl"><span class="no">Configuring</span> <span class="n">yaml</span> <span class="k">in</span> <span class="sr">/Users/use</span><span class="n">r_name</span><span class="o">/.</span><span class="n">rvm</span><span class="o">/</span><span class="n">src</span><span class="o">/</span><span class="n">yaml</span><span class="o">-</span><span class="mi">0</span><span class="o">.</span><span class="mi">1</span><span class="o">.</span><span class="mi">4</span><span class="o">.</span>
+</span></span><span class="line"><span class="cl"><span class="no">Compiling</span> <span class="n">yaml</span> <span class="k">in</span> <span class="sr">/Users/use</span><span class="n">r_name</span><span class="o">/.</span><span class="n">rvm</span><span class="o">/</span><span class="n">src</span><span class="o">/</span><span class="n">yaml</span><span class="o">-</span><span class="mi">0</span><span class="o">.</span><span class="mi">1</span><span class="o">.</span><span class="mi">4</span><span class="o">.</span>
+</span></span><span class="line"><span class="cl"><span class="no">Installing</span> <span class="n">yaml</span> <span class="n">to</span> <span class="sr">/Users/use</span><span class="n">r_name</span><span class="o">/.</span><span class="n">rvm</span><span class="o">/</span><span class="n">usr</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="no">Please</span> <span class="n">note</span> <span class="n">that</span> <span class="n">it</span><span class="err">&#39;</span><span class="n">s</span> <span class="n">required</span> <span class="n">to</span> <span class="n">reinstall</span> <span class="n">all</span> <span class="ss">rubies</span><span class="p">:</span>
+</span></span><span class="line"><span class="cl">  <span class="n">rvm</span> <span class="n">reinstall</span> <span class="n">all</span> <span class="o">--</span><span class="n">force</span>
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p>む？<br>
+個別指定できそうだけど、時間あったので言われた通りにやる</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-ruby" data-lang="ruby"><span class="line"><span class="cl"><span class="n">rvm</span> <span class="n">reinstall</span> <span class="n">all</span> <span class="o">--</span><span class="n">force</span>
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p>結構な時間がかかる。<br>
+個別にやった方が良さそう。<br>
+ちなみに調べたらこれで行ける。</p></p>
+            
+              <footer>
+                <a href="https://yoshitsugufujii.github.io/blog/2013-02-22-ruby-1.9.3-p385%E5%85%A5%E3%82%8C%E3%81%9F%E3%82%89libyaml%E5%85%A5%E3%82%8C%E3%81%A6%E3%81%A8%E8%A8%80%E3%82%8F%E3%82%8C%E3%81%A6%E3%81%97%E3%81%BE%E3%81%A3%E3%81%9F/" rel="full-article">続き →</a>
+              </footer>
+            
+          
+        </article>
+        
+        <article>
+          
+          
+
+<header>
+  <h1 class="entry-title">
     <a href="https://yoshitsugufujii.github.io/blog/2013-02-20-%E3%81%84%E3%82%8D%E3%81%84%E3%82%8D%E3%81%AAgitignore/">いろいろなgitignore</a>
   </h1>
   <p class="meta"><span class="articleDate">Feb 20th, 2013</span>
@@ -625,57 +709,6 @@ format errorとなって落ちることがあった。<br>
           
         </article>
         
-        <article>
-          
-          
-
-<header>
-  <h1 class="entry-title">
-    <a href="https://yoshitsugufujii.github.io/blog/2012-10-30-someone-call-me/">someone call me</a>
-  </h1>
-  <p class="meta"><span class="articleDate">Oct 30th, 2012</span>
-    
-    
-      <span class="tags">
-        
-      </span>
-    
-
-    
-  </p>
-</header>
-
-          
-            <p><p>rubyで自分がどう呼び出されているかを調べる</p>
-<p>printstacktraceのようなもの。<br>
-callerと書けば、どこから呼ばれたのかがわかる。</p>
-<p>本番環境でなんか２件データが出来る時があって、どうしても原因がわからないのでどこから呼ばれてるのか仕込んでみた。</p>
-<div class="highlight"><div class="chroma">
-<table class="lntable"><tr><td class="lntd">
-<pre tabindex="0" class="chroma"><code><span class="lnt">1
-</span><span class="lnt">2
-</span><span class="lnt">3
-</span><span class="lnt">4
-</span><span class="lnt">5
-</span><span class="lnt">6
-</span><span class="lnt">7
-</span></code></pre></td>
-<td class="lntd">
-<pre tabindex="0" class="chroma"><code class="language-ruby" data-lang="ruby"><span class="line"><span class="cl"><span class="nb">require</span> <span class="s1">&#39;logger&#39;</span>
-</span></span><span class="line"><span class="cl"><span class="n">logger</span> <span class="o">=</span> <span class="no">Logger</span><span class="o">.</span><span class="n">new</span><span class="p">(</span><span class="s1">&#39;log/debug.log&#39;</span><span class="p">,</span> <span class="s1">&#39;daily&#39;</span><span class="p">)</span>
-</span></span><span class="line"><span class="cl"><span class="n">logger</span><span class="o">.</span><span class="n">level</span> <span class="o">=</span> <span class="no">Logger</span><span class="o">::</span><span class="no">DEBUG</span>
-</span></span><span class="line"><span class="cl"><span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span> <span class="s2">&#34;#####&#34;</span> <span class="o">+</span> <span class="no">DateTime</span><span class="o">.</span><span class="n">now</span><span class="o">.</span><span class="n">strftime</span><span class="p">(</span><span class="s2">&#34;%Y年%m月%d日 %H時%M分%S秒&#34;</span><span class="p">)</span> <span class="o">+</span> <span class="s2">&#34;#####&#34;</span><span class="p">)</span>
-</span></span><span class="line"><span class="cl"><span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="nb">self</span><span class="o">.</span><span class="n">inspect</span><span class="p">)</span>
-</span></span><span class="line"><span class="cl"><span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="nb">caller</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="s2">&#34;  n&#34;</span><span class="p">))</span>
-</span></span><span class="line"><span class="cl"><span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span> <span class="s2">&#34;############&#34;</span><span class="p">)</span>
-</span></span></code></pre></td></tr></table>
-</div>
-</div><p>ログは一日置きにローテートさせてみた。<br>
-もう一週間ぐらいたつけど、罠しかけた途端現象が起きなくなるという。</p></p>
-            
-          
-        </article>
-        
       
       
       
@@ -853,10 +886,16 @@ callerと書けば、どこから呼ばれたのかがわかる。</p>
           
             
               <li class="post">
-                <a href="/blog/2026-12-19-mdpeek/">AIが生成するMarkdownを読むのが辛くてmdpeekを作った</a>
+                <a href="/blog/2026-12-20-herdr-memo/">AIと共同で使えるターミナルの付箋が欲しくてherdr-memoを作った</a>
               </li>
             
           
+            
+          
+            
+              <li class="post">
+                <a href="/blog/2026-12-19-mdpeek/">AIが生成するMarkdownを読むのが辛くてmdpeekを作った</a>
+              </li>
             
           
             
@@ -868,12 +907,6 @@ callerと書けば、どこから呼ばれたのかがわかる。</p>
             
               <li class="post">
                 <a href="/blog/2025-10-21-rails%E3%82%92%E4%BD%BF%E3%81%A3%E3%81%9F%E9%96%8B%E7%99%BA%E3%81%A7%E6%9C%AC%E5%BD%93%E3%81%AB%E5%A4%A7%E4%BA%8B%E3%81%AA%E3%82%82%E3%81%AE/">Railsを使った開発で本当に大事なもの</a>
-              </li>
-            
-          
-            
-              <li class="post">
-                <a href="/blog/2025-02-09-rspec%E3%81%A7seed%E3%83%87%E3%83%BC%E3%82%BF%E3%82%92%E4%BD%BF%E3%81%86%E3%81%93%E3%81%A8/">Rspecでseedデータを使うこと</a>
               </li>
             
           

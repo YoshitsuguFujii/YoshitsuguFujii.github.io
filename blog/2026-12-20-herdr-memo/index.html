@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en-us">
+<head>
+  <meta http-equiv="content-type" content="text/html; charset=utf-8">
+
+  
+  <meta name="viewport" content="width=device-width,minimum-scale=1,maximum-scale=1">
+
+  
+    
+    
+      <link href="/css/fonts.css" rel="stylesheet" type="text/css">
+    
+  
+
+  
+  <title>AIと共同で使えるターミナルの付箋が欲しくてherdr-memoを作った</title>
+
+  
+  
+  <link rel="stylesheet" href="/css/hugo-octopress.css">
+
+  
+  
+    <link rel="stylesheet" href="https://yoshitsugufujii.github.io/css/custom.css">
+  
+
+  
+    <link rel="stylesheet" href="//maxcdn.bootstrapcdn.com/font-awesome/4.6.3/css/font-awesome.min.css">
+  
+
+  
+  
+    <link href="https://yoshitsugufujii.github.io/favicon.png" rel="icon">
+  
+
+  
+  
+
+  <meta name="description" content="" />
+  <meta name="keywords" content="">
+  <meta name="author" content="YoshitsuguFujii">
+
+  
+  <meta name="generator" content="Hugo 0.142.0">
+
+  
+  
+
+  
+  
+
+
+
+  
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-7BQ8559REB"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-7BQ8559REB');
+</script>
+
+
+</head>
+<body>
+
+
+<header role="banner">
+<hgroup>
+  
+  <h1><a href="https://yoshitsugufujii.github.io/">なんとなく日々徒然と</a></h1>
+    <h2></h2>
+</hgroup></header>
+
+
+<nav role="navigation">
+<fieldset class="mobile-nav">
+  
+  <select onchange="location = this.value;">
+    <option value="">Navigate…</option>
+      
+        <option value="https://www.google.com/">» Google</option>
+      
+        <option value="https://yoshitsugufujii.github.io/">» Site&#39;s Home Page</option>
+      
+        <option value="https://www.github.com/parsiya/hugo-octopress">» This theme on Github</option>
+      
+  </select>
+</fieldset>
+
+
+<ul class="main-navigation">
+  
+  
+    
+      <li><a href="https://www.google.com/" title="Google"  target="_blank"  rel="noopener noreferrer">Google</a></li>
+    
+  
+    
+      <li><a href="https://yoshitsugufujii.github.io/" title="Site&#39;s Home Page">Site&#39;s Home Page</a></li>
+    
+  
+    
+      <li><a href="https://www.github.com/parsiya/hugo-octopress" title="This theme on Github"  target="_blank"  rel="noopener noreferrer">This theme on Github</a></li>
+    
+  
+</ul>
+
+<ul class="subscription">
+  
+    
+        <a href="https://yoshitsugufujii.github.io/index.xml" target="_blank" type="application/rss+xml" title="RSS" rel="noopener noreferrer"><i class="fa fa-rss-square fa-lg"></i></a>
+    
+  
+</ul>
+
+
+  <form action="https://www.google.com/search" method="get" target="_blank" rel="noopener noreferrer">
+    <fieldset role="search">
+      <input class="search" type="text" name="q" results="0" placeholder="Search"/>
+      <input type="hidden" name="q" value="site:https://yoshitsugufujii.github.io/" />
+    </fieldset>
+  </form>
+
+</nav>
+
+
+<div id="main">
+  <div id="content">
+    <div>
+      <article class="hentry" role="article">
+
+        
+        
+
+<header>
+  <h1 class="entry-title">
+     AIと共同で使えるターミナルの付箋が欲しくてherdr-memoを作った 
+  </h1>
+  <p class="meta"><span class="articleDate">Dec 20th, 2026</span>
+    
+    
+      <span class="tags">
+        <a class="category" href="https://yoshitsugufujii.github.io/tags/%e3%83%84%e3%83%bc%e3%83%ab">ツール</a>  <a class="category" href="https://yoshitsugufujii.github.io/tags/go">Go</a>  <a class="category" href="https://yoshitsugufujii.github.io/tags/claude-code">Claude Code</a>  <a class="category" href="https://yoshitsugufujii.github.io/tags/herdr">Herdr</a>  
+      </span>
+    
+
+    
+  </p>
+</header>
+
+
+        <div class="entry-content">
+          
+          
+          
+          <p>Coding Agentで作業していると、セッションに紐づく情報をメモしておきたい場面が何度かあります。</p>
+<p>さらに自分のメモだけじゃなくて、AIもそのメモを使えるようにして、共同でセッションの情報を管理できるメモがあるといいのでは？
+と思って作りました。</p>
+<p>例えば、</p>
+<ul>
+<li>そのセッションで繰り返し使うコマンド</li>
+<li>そのセッションの作業が終わったあとにやりたいこと</li>
+<li>そのセッションでやっていること</li>
+<li>その他セッションに紐づく様々な情報</li>
+</ul>
+<p>こういうものをメモとして一時的に保持しておきたい。</p>
+<p>基本的にターミナルで完結したい人間なので、前は<code>alias memo='vim ~/memo'</code>というコマンドを作って、そこにメモを書いていました。</p>
+<p>ただ、消し忘れたりするとどんどんたまっていってしまうし、これは消していいんだっけ？という判断のためにいちいち読まないといけない。
+どのセッションに紐づいていた情報なのか、分からなくなったりもします。</p>
+<p>セッションに紐づける形でメモをとれるようになったら嬉しい。</p>
+<p>自分は1セッションに1タブという形でHerdrを使っているため、タブごとにメモを書けると嬉しそう。</p>
+<p>というわけで作りました。
+<a href="https://github.com/YoshitsuguFujii/herdr-memo" target="_blank" rel="noopener">herdr-memo</a></p>
+<p>
+<a href="https://herdr.dev" target="_blank" rel="noopener">Herdr</a>のプラグインです。</p>
+<h2 id="ターミナルに貼れる出し入れ自由な付箋">ターミナルに貼れる、出し入れ自由な付箋</h2>
+<p>欲しかったのは高機能なメモアプリではなく、いうならばあくまで付箋です。<br>
+だから一番大事にしたのは、出し入れが簡単なことでした。</p>
+<p><code>prefix+m</code>を押すと、タブの右に細いメモのペインが出ます。<br>
+もう一度押すと隠れて、元のレイアウトに戻ります。</p>
+<p><img src="/images/blog/20261220/toggle.gif" alt=""></p>
+<ul>
+<li>メモはタブごとに1つ。プレーンなMarkdownで、打つたびに自動で保存される</li>
+<li>Herdrを再起動しても、復元されたタブのメモは残る</li>
+<li>幅はタブごとに覚えてくれる</li>
+<li>画面が狭いときのために、popupで開くこともできる（<code>prefix+f</code>）</li>
+<li>常駐プロセスはない</li>
+</ul>
+<p>AIが作業しているペインからフォーカスを奪わないようにもしました。</p>
+<p>表示するだけならフォーカスは動かず、編集したいときだけ<code>prefix+i</code>でメモに移ります。<br>
+<code>Esc</code>で元のペインに戻ります。</p>
+<p><img src="/images/blog/20261220/edit.gif" alt=""></p>
+<p>メモはあくまで作業中の付箋なので、タブを閉じるとメモも消えます。</p>
+<p>また、自分はVimmerなのでVimモードにも対応させました。</p>
+<h2 id="aiと共同でメモを作る">AIと共同でメモを作る</h2>
+<p>最初は自分のためのメモのつもりでした。<br>
+でもこれ、AIがやっている作業をメモに書けるようにしたら作業が捗るのではと思いつき、AIからもメモを操作できるようにしました。</p>
+<p>メモの上部にAIが書き換える欄を作りました。</p>
+<p>例えば自分がClaude Codeから書き込むメモの内容は、現時点で以下のような感じです。</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt"> 1
+</span><span class="lnt"> 2
+</span><span class="lnt"> 3
+</span><span class="lnt"> 4
+</span><span class="lnt"> 5
+</span><span class="lnt"> 6
+</span><span class="lnt"> 7
+</span><span class="lnt"> 8
+</span><span class="lnt"> 9
+</span><span class="lnt">10
+</span><span class="lnt">11
+</span><span class="lnt">12
+</span><span class="lnt">13
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">## Task
+</span></span><span class="line"><span class="cl">ログインの不具合: トークンの更新をやり直す
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">Dir: ~/source/app
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">## PR
+</span></span><span class="line"><span class="cl">https://github.com/YoshitsuguFujii/cctalk/pull/1
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">## タスクリスト
+</span></span><span class="line"><span class="cl">- [x] 1-1 再現する
+</span></span><span class="line"><span class="cl">- [ ] 1-2 直す
+</span></span><span class="line"><span class="cl">&lt;!-- end of pin --&gt;
+</span></span><span class="line"><span class="cl">（ここから下は自分で書くメモ）
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p>自分の環境ではClaude Codeのhookで、次のことを自動でやっています。</p>
+<ul>
+<li>セッションの最初のプロンプトを<code>Task</code>に書き、Claudeがそれを短い要約に書き換える</li>
+<li>作業ディレクトリを<code>Dir</code>に書く</li>
+<li>計画のチェックリストが更新されたら、<code>タスクリスト</code>に反映する</li>
+<li>PRを作ったり更新したりしたら、PRのURLを書く</li>
+</ul>
+<p>worktreeを分けてセッションごとに作業していると、差分ではなくファイル全体を見たい場合に、どこでファイルを開けばいいのか分からないことがあります。</p>
+<p>なので作業ディレクトリも表示するようにしています。</p>
+<p>タスクリストは更新されるたびに反映し、今どのタスクが終わって何が残っているのかを確認できるようにしています。</p>
+<p>欄の下は人間が自由に書けて、AIが欄を書き換えても、そちらは変わりません。</p>
+<p>hook側では、別のタブや、同じタブの別のAIエージェントがメモを上書きしてしまわないようにも気をつけています。</p>
+<p>内容が古くなってきたら、自前のコマンド<code>/herdr-memo-refresh</code>でClaudeにまとめて書き直させます。</p>
+<h3 id="設計思想">設計思想</h3>
+<p>herdr-memoは欄を読み書きする口だけを用意して、どう使うかは使う人が決めるようにしています。</p>
+<p>作っている最中にCoding Agentがモリモリhookやスキルの仕組みをherdr-memoに追加し始めましたが、それをやめさせました。</p>
+<p>herdr-memo自体はシンプルなAPIを提供するだけにとどめています。</p>
+<p>欄は<code>herdr-memo pin</code>で読み出したり、内容を指定して書き換えたりできます。</p>
+<p>メモの末尾への追記も、コマンドからできます。</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-sh" data-lang="sh"><span class="line"><span class="cl">herdr-memo append <span class="s1">&#39;レビュー待ち&#39;</span>
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p><img src="/images/blog/20261220/append.gif" alt=""></p>
+<h2 id="使ってみて">使ってみて</h2>
+<p>セッションをいくつ開いても、メモを開けば何をしているタブなのか分かるようになりました。</p>
+<p>Herdr 0.9.5以降とGo 1.24以降が必要です。macOSとLinuxで動きます。</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span><span class="lnt">2
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-sh" data-lang="sh"><span class="line"><span class="cl">herdr plugin install YoshitsuguFujii/herdr-memo
+</span></span><span class="line"><span class="cl">herdr plugin action invoke init --plugin herdr-memo
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p>2行目はキーバインドを設定するためのものです。</p>
+<h2 id="まだまだ作りたい">まだまだ作りたい</h2>
+<p>自作のいいところは自分が良いように拡張できることです。</p>
+<p>今思いついているだけでも、</p>
+<ul>
+<li>URLだけじゃなく、ファイルパスやディレクトリパスもCtrl+クリックで開けるようにする</li>
+<li>PRのURLにDraft、Ready for review、Approved、Mergedなどのラベルをつける</li>
+</ul>
+<p>あたりの機能を追加したいです。</p>
+<p>よかったら使ってみてください。</p>
+        </div>
+        
+
+<footer>
+  <p class="meta">
+    <span class="byline author vcard">Posted by <span class="fn">YoshitsuguFujii</span></span>
+    
+    <time>Dec 20, 2026</time>
+    
+      <span class="categories">
+        Tags:
+        
+          <a class="category" href="https://yoshitsugufujii.github.io/tags/%e3%83%84%e3%83%bc%e3%83%ab">ツール</a>  <a class="category" href="https://yoshitsugufujii.github.io/tags/go">Go</a>  <a class="category" href="https://yoshitsugufujii.github.io/tags/claude-code">Claude Code</a>  <a class="category" href="https://yoshitsugufujii.github.io/tags/herdr">Herdr</a>  
+    
+    </span>
+  </p>
+
+  
+
+  <p class="meta">
+    
+        <a class="basic-alignment left" href="https://yoshitsugufujii.github.io/blog/2026-12-19-mdpeek/" title="AIが生成するMarkdownを読むのが辛くてmdpeekを作った">AIが生成するMarkdownを読むのが辛くてmdpeekを作った</a>
+    
+
+    
+  </p>
+  
+    
+      <div id="disqus_thread"></div>
+<script>
+    window.disqus_config = function () {
+    
+    
+    
+    };
+    (function() {
+        if (["localhost", "127.0.0.1"].indexOf(window.location.hostname) != -1) {
+            document.getElementById('disqus_thread').innerHTML = 'Disqus comments not available by default when the website is previewed locally.';
+            return;
+        }
+        var d = document, s = d.createElement('script'); s.async = true;
+        s.src = '//' + "yoshitsugufujii" + '.disqus.com/embed.js';
+        s.setAttribute('data-timestamp', +new Date());
+        (d.head || d.body).appendChild(s);
+    })();
+</script>
+<noscript>Please enable JavaScript to view the <a href="https://disqus.com/?ref_noscript">comments powered by Disqus.</a></noscript>
+<a href="https://disqus.com" class="dsq-brlink">comments powered by <span class="logo-disqus">Disqus</span></a>
+    
+  
+</footer>
+
+
+      </article>
+    </div>
+    
+
+<aside class="sidebar thirds">
+  <section class="first odd">
+
+    
+      <h1>About me</h1>
+    
+
+    <p>
+      
+        <p>よくrubyのコードを書いています。</p>
+<p>娘がいます。フレンチブルドックの小梅と小春もいます。黒猫の小夏がいます。 熱帯魚もいます。</p>
+<p>低山ハイク、手漕ぎボート釣り、シーカヤック、サーフィン、バイクとかやります。</p>
+
+      
+    </p>
+  </section>
+
+  
+  
+
+
+
+<ul class="sidebar-nav">
+  <li class="sidebar-nav-item">
+    <a target="_blank" rel="noopener noreferrer" href="https://github.com/yoshitsugufujii" title="https://github.com/yoshitsugufujii"><i class="fa fa-github fa-3x"></i></a>
+    
+    
+    <a target="_blank" rel="noopener noreferrer" href="https://x.com/YoshitsuguFujii" title="https://x.com/YoshitsuguFujii"><i class="fa fa-twitter fa-3x"></i></a>
+    
+    
+    
+    
+    <a target="_blank" rel="noopener noreferrer" href="https://www.facebook.com/fujiiyoshitsugu" title="https://www.facebook.com/fujiiyoshitsugu"><i class="fa fa-facebook fa-3x"></i></a>
+    
+    
+    
+
+  
+  
+  </li>
+</ul>
+
+  
+
+  
+    
+      <section class="odd">
+        
+        
+          <li>
+            <a href="https://yoshitsugufujii.github.io/tags" title="Tags" >Tags</a>
+          </li>
+        
+          <li>
+            <a href="https://yoshitsugufujii.github.io/categories" title="Category" >Category</a>
+          </li>
+        
+      </section>
+    
+  
+
+  
+  
+  
+    
+      <section class="even">
+        <h1>Recent Posts</h1>
+        <ul id="recent_posts">
+          
+          
+            
+              <li class="post">
+                <a href="/blog/2026-12-20-herdr-memo/">AIと共同で使えるターミナルの付箋が欲しくてherdr-memoを作った</a>
+              </li>
+            
+          
+            
+          
+            
+              <li class="post">
+                <a href="/blog/2026-12-19-mdpeek/">AIが生成するMarkdownを読むのが辛くてmdpeekを作った</a>
+              </li>
+            
+          
+            
+              <li class="post">
+                <a href="/blog/2026-12-18-act-as-pr/">差分を見たいだけなのにPRを作るのが嫌でact-as-prを作った</a>
+              </li>
+            
+          
+            
+              <li class="post">
+                <a href="/blog/2025-10-21-rails%E3%82%92%E4%BD%BF%E3%81%A3%E3%81%9F%E9%96%8B%E7%99%BA%E3%81%A7%E6%9C%AC%E5%BD%93%E3%81%AB%E5%A4%A7%E4%BA%8B%E3%81%AA%E3%82%82%E3%81%AE/">Railsを使った開発で本当に大事なもの</a>
+              </li>
+            
+          
+        </ul>
+      </section>
+    
+  
+</aside>
+
+  </div>
+</div>
+
+    <footer role="contentinfo">
+      <p>Copyright &copy; 2026 YoshitsuguFujii - <a href="https://yoshitsugufujii.github.io/license/">License</a> -
+        <span class="credit">Powered by <a target="_blank" href="https://gohugo.io" rel="noopener noreferrer">Hugo</a> and <a target="_blank" href="https://github.com/parsiya/hugo-octopress/" rel="noopener noreferrer">Hugo-Octopress</a> theme.
+      </p>
+    </footer>
+
+    
+    
+
+
+
+    
+    
+    
+
+    
+  </body>
+</html>
+

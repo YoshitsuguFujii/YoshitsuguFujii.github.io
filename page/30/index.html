@@ -143,6 +143,41 @@
 
 <header>
   <h1 class="entry-title">
+    <a href="https://yoshitsugufujii.github.io/blog/2012-02-23-%E3%83%86%E3%83%BC%E3%83%96%E3%83%AB%E3%81%AE%E4%B8%80%E8%A6%A7%E3%82%92%E5%8F%96%E5%BE%97/">テーブルの一覧を取得</a>
+  </h1>
+  <p class="meta"><span class="articleDate">Feb 23th, 2012</span>
+    
+    
+      <span class="tags">
+        
+      </span>
+    
+
+    
+  </p>
+</header>
+
+          
+            <p><p>テーブルの一覧を取得</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-ruby" data-lang="ruby"><span class="line"><span class="cl"><span class="no">ActiveRecord</span><span class="o">::</span><span class="no">Base</span><span class="o">.</span><span class="n">connection</span><span class="o">.</span><span class="n">tables</span>
+</span></span></code></pre></td></tr></table>
+</div>
+</div></p>
+            
+          
+        </article>
+        
+        <article>
+          
+          
+
+<header>
+  <h1 class="entry-title">
     <a href="https://yoshitsugufujii.github.io/blog/2012-02-22-%E3%83%95%E3%83%A9%E3%83%83%E3%83%88%E3%82%B9%E3%82%B3%E3%83%BC%E3%83%97/">フラットスコープ</a>
   </h1>
   <p class="meta"><span class="articleDate">Feb 22th, 2012</span>
@@ -749,93 +784,6 @@ Hogeが定義されていると、二回目の呼び出しでは一回目の呼�
           
         </article>
         
-        <article>
-          
-          
-
-<header>
-  <h1 class="entry-title">
-    <a href="https://yoshitsugufujii.github.io/blog/2012-02-06-%E6%A7%8B%E9%80%A0%E4%BD%93%E3%82%92%E4%BD%BF%E3%81%86/">構造体を使う</a>
-  </h1>
-  <p class="meta"><span class="articleDate">Feb 6th, 2012</span>
-    
-    
-      <span class="tags">
-        
-      </span>
-    
-
-    
-  </p>
-</header>
-
-          
-            <p><p>rubyで構造体を使いたい時<br>
-OpenStructが使える。<br>
-属性は動的に作ってくれる。</p>
-<div class="highlight"><div class="chroma">
-<table class="lntable"><tr><td class="lntd">
-<pre tabindex="0" class="chroma"><code><span class="lnt"> 1
-</span><span class="lnt"> 2
-</span><span class="lnt"> 3
-</span><span class="lnt"> 4
-</span><span class="lnt"> 5
-</span><span class="lnt"> 6
-</span><span class="lnt"> 7
-</span><span class="lnt"> 8
-</span><span class="lnt"> 9
-</span><span class="lnt">10
-</span><span class="lnt">11
-</span><span class="lnt">12
-</span><span class="lnt">13
-</span><span class="lnt">14
-</span><span class="lnt">15
-</span><span class="lnt">16
-</span><span class="lnt">17
-</span><span class="lnt">18
-</span><span class="lnt">19
-</span><span class="lnt">20
-</span><span class="lnt">21
-</span><span class="lnt">22
-</span><span class="lnt">23
-</span><span class="lnt">24
-</span></code></pre></td>
-<td class="lntd">
-<pre tabindex="0" class="chroma"><code class="language-ruby" data-lang="ruby"><span class="line"><span class="cl"><span class="nb">require</span> <span class="s1">&#39;ostruct&#39;</span>
-</span></span><span class="line"><span class="cl"><span class="n">user1</span>    <span class="o">=</span> <span class="no">OpenStruct</span><span class="o">.</span><span class="n">new</span>
-</span></span><span class="line"><span class="cl"><span class="n">user2</span>   <span class="o">=</span> <span class="no">OpenStruct</span><span class="o">.</span><span class="n">new</span>
-</span></span><span class="line"><span class="cl">
-</span></span><span class="line"><span class="cl"><span class="n">user1</span><span class="o">.</span><span class="n">id</span> <span class="o">=</span> <span class="mi">1</span>
-</span></span><span class="line"><span class="cl"><span class="n">user1</span><span class="o">.</span><span class="n">name</span> <span class="o">=</span> <span class="s1">&#39;hoge&#39;</span>
-</span></span><span class="line"><span class="cl">
-</span></span><span class="line"><span class="cl"><span class="n">user2</span><span class="o">.</span><span class="n">id</span> <span class="o">=</span> <span class="mi">2</span>
-</span></span><span class="line"><span class="cl"><span class="n">user2</span><span class="o">.</span><span class="n">name</span> <span class="o">=</span> <span class="s1">&#39;fuga&#39;</span>
-</span></span><span class="line"><span class="cl">
-</span></span><span class="line"><span class="cl"><span class="nb">p</span> <span class="n">user1</span><span class="o">.</span><span class="n">id</span> <span class="c1">#=&gt; 1</span>
-</span></span><span class="line"><span class="cl"><span class="nb">p</span> <span class="n">user1</span><span class="o">.</span><span class="n">name</span> <span class="c1">#=&gt; &#39;hoge&#39;</span>
-</span></span><span class="line"><span class="cl">
-</span></span><span class="line"><span class="cl"><span class="nb">p</span> <span class="n">user2</span><span class="o">.</span><span class="n">id</span> <span class="c1">#=&gt; 2</span>
-</span></span><span class="line"><span class="cl"><span class="nb">p</span> <span class="n">user2</span><span class="o">.</span><span class="n">name</span> <span class="c1">#=&gt; &#39;fuga&#39;</span>
-</span></span><span class="line"><span class="cl">
-</span></span><span class="line"><span class="cl"><span class="c1">#Arrayにラップしちゃえば、options_from_collection_for_selectにも渡せる。</span>
-</span></span><span class="line"><span class="cl"><span class="nb">require</span> <span class="s1">&#39;action_view&#39;</span>
-</span></span><span class="line"><span class="cl"><span class="nb">require</span> <span class="s1">&#39;active_support/all&#39;</span>
-</span></span><span class="line"><span class="cl">
-</span></span><span class="line"><span class="cl"><span class="kp">include</span> <span class="no">ActionView</span><span class="o">::</span><span class="no">Helpers</span><span class="o">::</span><span class="no">FormOptionsHelper</span>
-</span></span><span class="line"><span class="cl">
-</span></span><span class="line"><span class="cl"><span class="n">users</span> <span class="o">=</span> <span class="o">[</span><span class="n">user1</span><span class="p">,</span><span class="n">user2</span><span class="o">]</span>
-</span></span><span class="line"><span class="cl"><span class="n">options_from_collection_for_select</span><span class="p">(</span><span class="n">users</span> <span class="p">,</span> <span class="s2">&#34;id&#34;</span> <span class="p">,</span><span class="s2">&#34;name&#34;</span><span class="p">)</span> <span class="c1">#=&gt; &#34;&lt;option value=  &#34;1  &#34;&gt;hoge&lt;/option&gt;  n&lt;option value=  &#34;2  &#34;&gt;fuga&lt;/option&gt;&#34; </span>
-</span></span></code></pre></td></tr></table>
-</div>
-</div><p>すばらしい</p></p>
-            
-              <footer>
-                <a href="https://yoshitsugufujii.github.io/blog/2012-02-06-%E6%A7%8B%E9%80%A0%E4%BD%93%E3%82%92%E4%BD%BF%E3%81%86/" rel="full-article">続き →</a>
-              </footer>
-            
-          
-        </article>
-        
       
       
       
@@ -1013,10 +961,16 @@ OpenStructが使える。<br>
           
             
               <li class="post">
-                <a href="/blog/2026-12-19-mdpeek/">AIが生成するMarkdownを読むのが辛くてmdpeekを作った</a>
+                <a href="/blog/2026-12-20-herdr-memo/">AIと共同で使えるターミナルの付箋が欲しくてherdr-memoを作った</a>
               </li>
             
           
+            
+          
+            
+              <li class="post">
+                <a href="/blog/2026-12-19-mdpeek/">AIが生成するMarkdownを読むのが辛くてmdpeekを作った</a>
+              </li>
             
           
             
@@ -1028,12 +982,6 @@ OpenStructが使える。<br>
             
               <li class="post">
                 <a href="/blog/2025-10-21-rails%E3%82%92%E4%BD%BF%E3%81%A3%E3%81%9F%E9%96%8B%E7%99%BA%E3%81%A7%E6%9C%AC%E5%BD%93%E3%81%AB%E5%A4%A7%E4%BA%8B%E3%81%AA%E3%82%82%E3%81%AE/">Railsを使った開発で本当に大事なもの</a>
-              </li>
-            
-          
-            
-              <li class="post">
-                <a href="/blog/2025-02-09-rspec%E3%81%A7seed%E3%83%87%E3%83%BC%E3%82%BF%E3%82%92%E4%BD%BF%E3%81%86%E3%81%93%E3%81%A8/">Rspecでseedデータを使うこと</a>
               </li>
             
           
