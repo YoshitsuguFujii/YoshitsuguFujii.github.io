@@ -143,6 +143,39 @@
 
 <header>
   <h1 class="entry-title">
+    <a href="https://yoshitsugufujii.github.io/blog/2012-02-03-youtube%E3%81%AB%E5%88%9D%E6%8A%95%E7%A8%BF%E3%81%97%E3%81%A6%E3%81%BF%E3%81%9F/">youtubeに初投稿してみた</a>
+  </h1>
+  <p class="meta"><span class="articleDate">Feb 3th, 2012</span>
+    
+    
+      <span class="tags">
+        
+      </span>
+    
+
+    
+  </p>
+</header>
+
+          
+            <p><p>動画埋め込みやりたくて、はじめてyoutubeに動画あげてみた。<br>
+画像荒いなー。</p>
+<p>千葉県一宮。<br>
+１２月某日。</p>
+<p>多分わからないと思うけど、５秒目ぐらいから中央の一番奥で真横にのってそのまま消えていくのが自分です。</p>
+<p>真横に真横にって呪文のように唱えていて、頭にそのことしかなかったけど。<br>
+波が割れる前のうねりで真横に乗っちゃいけないということをこの時知りました。</p>
+<p>コシぐらいで綺麗に割れる初心者向けの良い波でした。</p></p>
+            
+          
+        </article>
+        
+        <article>
+          
+          
+
+<header>
+  <h1 class="entry-title">
     <a href="https://yoshitsugufujii.github.io/blog/2012-02-02-tail-f%E3%82%92db%E3%81%AE%E7%89%B9%E5%AE%9A%E3%81%AE%E3%83%86%E3%83%BC%E3%83%96%E3%83%AB%E3%81%AB%E5%AF%BE%E3%81%97%E3%81%A6%E8%A1%8C%E3%81%86%E6%96%B9%E6%B3%95/">tail -fをDBの特定のテーブルに対して行う方法</a>
   </h1>
   <p class="meta"><span class="articleDate">Feb 2th, 2012</span>
@@ -813,59 +846,6 @@ ActionControllerのbefore  _filterでキーはuserstampと同じようにobject 
           
         </article>
         
-        <article>
-          
-          
-
-<header>
-  <h1 class="entry-title">
-    <a href="https://yoshitsugufujii.github.io/blog/2012-01-23-jquery-mobile-%E5%8B%9D%E6%89%8B%E3%81%AB%E4%B8%8D%E6%AD%A3%E3%81%AA%E3%83%9A%E3%83%BC%E3%82%B8%E3%81%B8%E9%81%B7%E7%A7%BB%E3%81%97%E3%81%A6%E3%81%97%E3%81%BE%E3%81%86%E6%99%82%E3%81%AE%E5%AF%BE%E5%BF%9C/">jQuery Mobile 勝手に不正なページへ遷移してしまう時の対応</a>
-  </h1>
-  <p class="meta"><span class="articleDate">Jan 23th, 2012</span>
-    
-    
-      <span class="tags">
-        
-      </span>
-    
-
-    
-  </p>
-</header>
-
-          
-            <p><p>去年スマフォサイト作りました。</p>
-<p>railsつかってます。<br>
-jQuery Mobileも使ってます。</p>
-<p>mobileinitイベント内で</p>
-<div class="highlight"><div class="chroma">
-<table class="lntable"><tr><td class="lntd">
-<pre tabindex="0" class="chroma"><code><span class="lnt">1
-</span></code></pre></td>
-<td class="lntd">
-<pre tabindex="0" class="chroma"><code class="language-ruby" data-lang="ruby"><span class="line"><span class="cl"><span class="vg">$.</span><span class="n">mobile</span><span class="o">.</span><span class="n">ajaxEnabled</span> <span class="o">=</span> <span class="kp">false</span><span class="p">;</span>
-</span></span></code></pre></td></tr></table>
-</div>
-</div><p>でAjaxオフにしてます。</p>
-<p>でもたまにページロード完了後に、<br>
-勝手にローディング画像が出てきて、全然自分が見たいページとは違うページに飛ばされることがあります。</p>
-<p>調べた結果Android端末の沢山とiPhone4以外(というか3GS？)で起きる現状でした。</p>
-<p>上記現象が起こる操作は</p>
-<p>Aページ-  &gt;[Bページへのリンクをクリック]-  &gt;Bページ-  &gt;[端末のブラウザバック]-  &gt;Aページ-  &gt;[Cページをクリック]-  &gt;Cページ読み込み完了後にBページに飛ばされる。</p>
-<p>対策としては</p>
-<div class="highlight"><div class="chroma">
-<table class="lntable"><tr><td class="lntd">
-<pre tabindex="0" class="chroma"><code><span class="lnt">1
-</span></code></pre></td>
-<td class="lntd">
-<pre tabindex="0" class="chroma"><code class="language-ruby" data-lang="ruby"><span class="line"><span class="cl"><span class="vg">$.</span><span class="n">mobile</span><span class="o">.</span><span class="n">pushStateEnabled</span> <span class="o">=</span> <span class="kp">false</span><span class="p">;</span>
-</span></span></code></pre></td></tr></table>
-</div>
-</div><p>でpushStateオフにしたら直りましたっていうお話。</p></p>
-            
-          
-        </article>
-        
       
       
       
@@ -1042,6 +1022,12 @@ jQuery Mobileも使ってます。</p>
           
           
             
+              <li class="post">
+                <a href="/blog/2026-12-19-mdpeek/">AIが生成するMarkdownを読むのが辛くてmdpeekを作った</a>
+              </li>
+            
+          
+            
           
             
               <li class="post">
@@ -1058,12 +1044,6 @@ jQuery Mobileも使ってます。</p>
             
               <li class="post">
                 <a href="/blog/2025-02-09-rspec%E3%81%A7seed%E3%83%87%E3%83%BC%E3%82%BF%E3%82%92%E4%BD%BF%E3%81%86%E3%81%93%E3%81%A8/">Rspecでseedデータを使うこと</a>
-              </li>
-            
-          
-            
-              <li class="post">
-                <a href="/blog/2025-02-03-jekyll%E3%82%92%E3%82%84%E3%82%81%E3%81%A6hugo%E3%81%AB%E3%81%97%E3%81%BE%E3%81%97%E3%81%9F/">JekyllをやめてHugoにしました</a>
               </li>
             
           

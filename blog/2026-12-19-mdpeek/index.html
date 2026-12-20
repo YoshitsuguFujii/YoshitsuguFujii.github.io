@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en-us">
+<head>
+  <meta http-equiv="content-type" content="text/html; charset=utf-8">
+
+  
+  <meta name="viewport" content="width=device-width,minimum-scale=1,maximum-scale=1">
+
+  
+    
+    
+      <link href="/css/fonts.css" rel="stylesheet" type="text/css">
+    
+  
+
+  
+  <title>AIが生成するMarkdownを読むのが辛くてmdpeekを作った</title>
+
+  
+  
+  <link rel="stylesheet" href="/css/hugo-octopress.css">
+
+  
+  
+    <link rel="stylesheet" href="https://yoshitsugufujii.github.io/css/custom.css">
+  
+
+  
+    <link rel="stylesheet" href="//maxcdn.bootstrapcdn.com/font-awesome/4.6.3/css/font-awesome.min.css">
+  
+
+  
+  
+    <link href="https://yoshitsugufujii.github.io/favicon.png" rel="icon">
+  
+
+  
+  
+
+  <meta name="description" content="" />
+  <meta name="keywords" content="">
+  <meta name="author" content="YoshitsuguFujii">
+
+  
+  <meta name="generator" content="Hugo 0.142.0">
+
+  
+  
+
+  
+  
+
+
+
+  
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-7BQ8559REB"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-7BQ8559REB');
+</script>
+
+
+</head>
+<body>
+
+
+<header role="banner">
+<hgroup>
+  
+  <h1><a href="https://yoshitsugufujii.github.io/">なんとなく日々徒然と</a></h1>
+    <h2></h2>
+</hgroup></header>
+
+
+<nav role="navigation">
+<fieldset class="mobile-nav">
+  
+  <select onchange="location = this.value;">
+    <option value="">Navigate…</option>
+      
+        <option value="https://www.google.com/">» Google</option>
+      
+        <option value="https://yoshitsugufujii.github.io/">» Site&#39;s Home Page</option>
+      
+        <option value="https://www.github.com/parsiya/hugo-octopress">» This theme on Github</option>
+      
+  </select>
+</fieldset>
+
+
+<ul class="main-navigation">
+  
+  
+    
+      <li><a href="https://www.google.com/" title="Google"  target="_blank"  rel="noopener noreferrer">Google</a></li>
+    
+  
+    
+      <li><a href="https://yoshitsugufujii.github.io/" title="Site&#39;s Home Page">Site&#39;s Home Page</a></li>
+    
+  
+    
+      <li><a href="https://www.github.com/parsiya/hugo-octopress" title="This theme on Github"  target="_blank"  rel="noopener noreferrer">This theme on Github</a></li>
+    
+  
+</ul>
+
+<ul class="subscription">
+  
+    
+        <a href="https://yoshitsugufujii.github.io/index.xml" target="_blank" type="application/rss+xml" title="RSS" rel="noopener noreferrer"><i class="fa fa-rss-square fa-lg"></i></a>
+    
+  
+</ul>
+
+
+  <form action="https://www.google.com/search" method="get" target="_blank" rel="noopener noreferrer">
+    <fieldset role="search">
+      <input class="search" type="text" name="q" results="0" placeholder="Search"/>
+      <input type="hidden" name="q" value="site:https://yoshitsugufujii.github.io/" />
+    </fieldset>
+  </form>
+
+</nav>
+
+
+<div id="main">
+  <div id="content">
+    <div>
+      <article class="hentry" role="article">
+
+        
+        
+
+<header>
+  <h1 class="entry-title">
+     AIが生成するMarkdownを読むのが辛くてmdpeekを作った 
+  </h1>
+  <p class="meta"><span class="articleDate">Dec 19th, 2026</span>
+    
+    
+      <span class="tags">
+        <a class="category" href="https://yoshitsugufujii.github.io/tags/%e3%83%84%e3%83%bc%e3%83%ab">ツール</a>  <a class="category" href="https://yoshitsugufujii.github.io/tags/go">Go</a>  <a class="category" href="https://yoshitsugufujii.github.io/tags/claude-code">Claude Code</a>  <a class="category" href="https://yoshitsugufujii.github.io/tags/markdown">Markdown</a>  
+      </span>
+    
+
+    
+  </p>
+</header>
+
+
+        <div class="entry-content">
+          
+          
+          
+          <p>最近、AIに調査や設計をさせると、出力される文書はだいたいMarkdownです。</p>
+<p>それをAI Agentが「これは人間に見てもらった方がいいな」と思ったときに、ブラウザで開いてほしいんですよね。</p>
+<p>ターミナルに流れてくるMarkdownは、見出しも表も<code>#</code>や<code>|</code>のままです。<br>
+長くなると読むのが辛い。<br>
+かといってエディタで開き直すのも面倒。</p>
+<p>そこでMarkdownをプレビューするツールをいくつか使ってみました。</p>
+<ul>
+<li>
+<a href="https://github.com/k1LoW/mo" target="_blank" rel="noopener">mo</a> - ライブリロードや複数ファイルの管理ができるMarkdownビューアー</li>
+<li>
+<a href="https://mdts.unhappychoice.com/" target="_blank" rel="noopener">mdts</a> - ディレクトリ内のMarkdownをまとめて閲覧できるツール</li>
+<li>
+<a href="https://github.com/joeyespo/grip" target="_blank" rel="noopener">Grip</a> - GitHubのMarkdown APIを使ってプレビューするツール</li>
+<li>
+<a href="https://github.com/markserv/markserv" target="_blank" rel="noopener">Markserv</a> - Markdownをローカルサーバーでプレビューするツール</li>
+<li>
+<a href="https://github.com/charmbracelet/glow" target="_blank" rel="noopener">glow</a> - Markdownをターミナル上で読みやすく表示するCLIツール</li>
+</ul>
+<p>自分の使い方にはいまいちフィットせず。<br>
+例えばmoは起動済みのサーバーにMarkdownが追加されていく仕組みで、ファイルがサイドバーにどんどんたまっていきます。<br>
+サーバーがすでに起動していると、Markdownを追加してもブラウザが開いてくれなかったり。</p>
+<p>自分がやりたかったのは、AIが読んでほしいMarkdownをその都度、独立したブラウザのタブで開いて読むこと。</p>
+<p>高機能じゃなくて、コマンド一発で静的なページをブラウザでみたいだけ。
+Markdownを管理したいわけではなく、単純に読みたいだけなんです。</p>
+<p>だったら自作しちゃう？</p>
+<p>というわけで作りました。
+<a href="https://github.com/YoshitsuguFujii/mdpeek" target="_blank" rel="noopener">mdpeek</a></p>
+<h2 id="使い方">使い方</h2>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-sh" data-lang="sh"><span class="line"><span class="cl">mdpeek --title <span class="s1">&#39;[調査] 広告の外し方&#39;</span> ./notes/design.md
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p>MarkdownをHTMLにして、Chromeの新しいタブで開きます。<br>
+Markdownの変換にはgoldmarkを使っています。<br>
+表もタスクリストもコードブロックも、GitHubで見る感じに表示されます。</p>
+<img src="/images/blog/20261219/mdpeek-table.png">
+<h2 id="設計で気にしたこと">設計で気にしたこと</h2>
+<h3 id="実行するたびに新しいタブ">実行するたびに新しいタブ</h3>
+<p>同じファイルを書き直してもう一度開くと、前のタブには修正前のMarkdownが残ります。<br>
+前の版と見比べたいときに、これが便利でした。</p>
+<p>前述のとおりシンプルに静的なページを生成したかったので、ライブリロードはあえて付けていません。<br>
+HTMLを<code>~/.cache/mdpeek/</code>に残しているので、前のタブを再読み込みしても当時のMarkdown本文が表示されます。</p>
+<p>画像は元のファイルを参照しているので、画像そのものは保存していません。</p>
+<h3 id="サーバーを立てない">サーバーを立てない</h3>
+<p>HTMLを1つ作ってChromeで開いて終わりです。<br>
+常駐するものも、外部への通信もありません。<br>
+CSSも必要なJavaScriptもHTMLの中に入れています。<br>
+シンプルisベスト。<br>
+業務の文書も外部に送信せずに読めます。</p>
+<h3 id="タブに名前をつけられる">タブに名前をつけられる</h3>
+<p>AIが毎回違う文書を開くので、ファイル名だけだとどのタブか分かりません。<br>
+<code>--title</code>で<code>[調査]</code>や<code>[設計]</code>のような名前をつけられるようにしました。</p>
+<h3 id="mermaidも図になる">Mermaidも図になる</h3>
+<p>AIに設計をさせると、Mermaidで図を書いてくれることがあります。</p>
+<p>せっかく図を書いてくれているので、mdpeekでもちゃんと描画できるようにしました。</p>
+<img src="/images/blog/20261219/mdpeek-mermaid.png">
+<p>Mermaidの小型版をHTMLに埋め込んでいるので、ここも外部には通信しません。</p>
+<p>一部対応していない図もありますが、詳細はREADMEを参照してください。</p>
+<h2 id="使ってみて">使ってみて</h2>
+<p>AIが読んでほしい文書を書いたときだけ、AIが判断してmdpeekで開いてもらうようにしています。<br>
+ターミナルを必死でスクロールしなくてよくなりました。</p>
+<p>Go 1.23以降とmacOSのChromeが入っていれば、<code>go install github.com/YoshitsuguFujii/mdpeek@latest</code>で入ります。</p>
+<p>よかったら使ってみてください。</p>
+        </div>
+        
+
+<footer>
+  <p class="meta">
+    <span class="byline author vcard">Posted by <span class="fn">YoshitsuguFujii</span></span>
+    
+    <time>Dec 19, 2026</time>
+    
+      <span class="categories">
+        Tags:
+        
+          <a class="category" href="https://yoshitsugufujii.github.io/tags/%e3%83%84%e3%83%bc%e3%83%ab">ツール</a>  <a class="category" href="https://yoshitsugufujii.github.io/tags/go">Go</a>  <a class="category" href="https://yoshitsugufujii.github.io/tags/claude-code">Claude Code</a>  <a class="category" href="https://yoshitsugufujii.github.io/tags/markdown">Markdown</a>  
+    
+    </span>
+  </p>
+
+  
+
+  <p class="meta">
+    
+        <a class="basic-alignment left" href="https://yoshitsugufujii.github.io/blog/2026-12-18-act-as-pr/" title="差分を見たいだけなのにPRを作るのが嫌でact-as-prを作った">差分を見たいだけなのにPRを作るのが嫌でact-as-prを作った</a>
+    
+
+    
+  </p>
+  
+    
+      <div id="disqus_thread"></div>
+<script>
+    window.disqus_config = function () {
+    
+    
+    
+    };
+    (function() {
+        if (["localhost", "127.0.0.1"].indexOf(window.location.hostname) != -1) {
+            document.getElementById('disqus_thread').innerHTML = 'Disqus comments not available by default when the website is previewed locally.';
+            return;
+        }
+        var d = document, s = d.createElement('script'); s.async = true;
+        s.src = '//' + "yoshitsugufujii" + '.disqus.com/embed.js';
+        s.setAttribute('data-timestamp', +new Date());
+        (d.head || d.body).appendChild(s);
+    })();
+</script>
+<noscript>Please enable JavaScript to view the <a href="https://disqus.com/?ref_noscript">comments powered by Disqus.</a></noscript>
+<a href="https://disqus.com" class="dsq-brlink">comments powered by <span class="logo-disqus">Disqus</span></a>
+    
+  
+</footer>
+
+
+      </article>
+    </div>
+    
+
+<aside class="sidebar thirds">
+  <section class="first odd">
+
+    
+      <h1>About me</h1>
+    
+
+    <p>
+      
+        <p>よくrubyのコードを書いています。</p>
+<p>娘がいます。フレンチブルドックの小梅と小春もいます。黒猫の小夏がいます。 熱帯魚もいます。</p>
+<p>低山ハイク、手漕ぎボート釣り、シーカヤック、サーフィン、バイクとかやります。</p>
+
+      
+    </p>
+  </section>
+
+  
+  
+
+
+
+<ul class="sidebar-nav">
+  <li class="sidebar-nav-item">
+    <a target="_blank" rel="noopener noreferrer" href="https://github.com/yoshitsugufujii" title="https://github.com/yoshitsugufujii"><i class="fa fa-github fa-3x"></i></a>
+    
+    
+    <a target="_blank" rel="noopener noreferrer" href="https://x.com/YoshitsuguFujii" title="https://x.com/YoshitsuguFujii"><i class="fa fa-twitter fa-3x"></i></a>
+    
+    
+    
+    
+    <a target="_blank" rel="noopener noreferrer" href="https://www.facebook.com/fujiiyoshitsugu" title="https://www.facebook.com/fujiiyoshitsugu"><i class="fa fa-facebook fa-3x"></i></a>
+    
+    
+    
+
+  
+  
+  </li>
+</ul>
+
+  
+
+  
+    
+      <section class="odd">
+        
+        
+          <li>
+            <a href="https://yoshitsugufujii.github.io/tags" title="Tags" >Tags</a>
+          </li>
+        
+          <li>
+            <a href="https://yoshitsugufujii.github.io/categories" title="Category" >Category</a>
+          </li>
+        
+      </section>
+    
+  
+
+  
+  
+  
+    
+      <section class="even">
+        <h1>Recent Posts</h1>
+        <ul id="recent_posts">
+          
+          
+            
+              <li class="post">
+                <a href="/blog/2026-12-19-mdpeek/">AIが生成するMarkdownを読むのが辛くてmdpeekを作った</a>
+              </li>
+            
+          
+            
+          
+            
+              <li class="post">
+                <a href="/blog/2026-12-18-act-as-pr/">差分を見たいだけなのにPRを作るのが嫌でact-as-prを作った</a>
+              </li>
+            
+          
+            
+              <li class="post">
+                <a href="/blog/2025-10-21-rails%E3%82%92%E4%BD%BF%E3%81%A3%E3%81%9F%E9%96%8B%E7%99%BA%E3%81%A7%E6%9C%AC%E5%BD%93%E3%81%AB%E5%A4%A7%E4%BA%8B%E3%81%AA%E3%82%82%E3%81%AE/">Railsを使った開発で本当に大事なもの</a>
+              </li>
+            
+          
+            
+              <li class="post">
+                <a href="/blog/2025-02-09-rspec%E3%81%A7seed%E3%83%87%E3%83%BC%E3%82%BF%E3%82%92%E4%BD%BF%E3%81%86%E3%81%93%E3%81%A8/">Rspecでseedデータを使うこと</a>
+              </li>
+            
+          
+        </ul>
+      </section>
+    
+  
+</aside>
+
+  </div>
+</div>
+
+    <footer role="contentinfo">
+      <p>Copyright &copy; 2026 YoshitsuguFujii - <a href="https://yoshitsugufujii.github.io/license/">License</a> -
+        <span class="credit">Powered by <a target="_blank" href="https://gohugo.io" rel="noopener noreferrer">Hugo</a> and <a target="_blank" href="https://github.com/parsiya/hugo-octopress/" rel="noopener noreferrer">Hugo-Octopress</a> theme.
+      </p>
+    </footer>
+
+    
+    
+
+
+
+    
+    
+    
+
+    
+  </body>
+</html>
+

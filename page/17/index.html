@@ -143,6 +143,48 @@
 
 <header>
   <h1 class="entry-title">
+    <a href="https://yoshitsugufujii.github.io/blog/2016-03-23-%E5%B0%8F%E3%83%8D%E3%82%BFrails%E3%82%92%E4%BD%BF%E3%81%A3%E3%81%A6%E3%81%84%E3%81%A6angular%E3%81%AEform-validation%E3%81%A0%E3%81%91%E3%81%97%E3%81%9F%E3%81%84%E6%99%82/">[小ネタ]Railsを使っていてAngularのform validationだけしたい時</a>
+  </h1>
+  <p class="meta"><span class="articleDate">Mar 23th, 2016</span>
+    
+    
+      <span class="tags">
+        
+      </span>
+    
+
+    
+  </p>
+</header>
+
+          
+            <p><p>railsでシステムを作っていて、ここはゴリゴリ書くようなところじゃないけどformのvalidationだけangularの機能使いたくなったんですが。
+railsはname属性に[]を使うので、この場合のng-show内部の指定がわからなかったので備忘録も兼ねて。</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span><span class="lnt">2
+</span><span class="lnt">3
+</span><span class="lnt">4
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">form name=&#34;new_form&#34;
+</span></span><span class="line"><span class="cl">  input name=&#34;price[hoge]&#34; ng-model=&#34;price&#34; ng-pattern=&#34;/^([1-9]\\d*|0)(\\.\\d+)?$/&#34; required=&#34;&#34; type=&#34;text&#34; /
+</span></span><span class="line"><span class="cl">  span.text-error ng-show=&#34;newForm[&#39;price[hoge]&#39;].$error.required&#34;  ※
+</span></span><span class="line"><span class="cl">  span.text-error ng-show=&#34;newForm[&#39;price[hoge]&#39;].$error.pattern&#34;  This is not a valid dollar.
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p>formのnameに指定されいるものを[]とシングルクォートで囲むといけます。</p></p>
+            
+          
+        </article>
+        
+        <article>
+          
+          
+
+<header>
+  <h1 class="entry-title">
     <a href="https://yoshitsugufujii.github.io/blog/2016-03-18-%E3%81%A9%E3%81%86%E3%81%97%E3%82%88%E3%81%86%E3%82%82%E3%81%AA%E3%81%84%E3%81%8A%E5%AE%A2%E3%81%95%E3%82%93%E3%81%A8%E3%82%84%E3%81%A3%E3%81%A6%E3%81%8F%E6%96%B9%E6%B3%95/">どうしようもないお客さんとやってく方法</a>
   </h1>
   <p class="meta"><span class="articleDate">Mar 18th, 2016</span>
@@ -521,38 +563,6 @@ lazy lookup記法時にスマフォページでsmart_phoneがついているloca
           
         </article>
         
-        <article>
-          
-          
-
-<header>
-  <h1 class="entry-title">
-    <a href="https://yoshitsugufujii.github.io/blog/2015-10-16-faraday%E3%81%A8httparty%E3%81%A7%E3%82%AF%E3%83%83%E3%82%AD%E3%83%BC%E3%82%92%E4%BB%98%E4%B8%8E%E3%81%97%E3%81%9F%E3%81%84%E5%A0%B4%E5%90%88/">FaradayとHttpartyでクッキーを付与したい場合</a>
-  </h1>
-  <p class="meta"><span class="articleDate">Oct 16th, 2015</span>
-    
-    
-      <span class="tags">
-        
-      </span>
-    
-
-    
-  </p>
-</header>
-
-          
-            <p><p>同一ドメインなんだけどホスト名が違うシステムがあり、WEBサーバーからApiサーバーへjsonを取得するべくgetリクエストを投げる。<br>
-その際にWEBサーバーでログイン時に発行されたクッキーをリクエストに付与してapiサーバーではそのクッキーからユーザを特定するような処理が必要になった。</p>
-<p>FaradayとHttpartyでクッキーを付与する方法を調べた。</p></p>
-            
-              <footer>
-                <a href="https://yoshitsugufujii.github.io/blog/2015-10-16-faraday%E3%81%A8httparty%E3%81%A7%E3%82%AF%E3%83%83%E3%82%AD%E3%83%BC%E3%82%92%E4%BB%98%E4%B8%8E%E3%81%97%E3%81%9F%E3%81%84%E5%A0%B4%E5%90%88/" rel="full-article">続き →</a>
-              </footer>
-            
-          
-        </article>
-        
       
       
       
@@ -729,6 +739,12 @@ lazy lookup記法時にスマフォページでsmart_phoneがついているloca
           
           
             
+              <li class="post">
+                <a href="/blog/2026-12-19-mdpeek/">AIが生成するMarkdownを読むのが辛くてmdpeekを作った</a>
+              </li>
+            
+          
+            
           
             
               <li class="post">
@@ -745,12 +761,6 @@ lazy lookup記法時にスマフォページでsmart_phoneがついているloca
             
               <li class="post">
                 <a href="/blog/2025-02-09-rspec%E3%81%A7seed%E3%83%87%E3%83%BC%E3%82%BF%E3%82%92%E4%BD%BF%E3%81%86%E3%81%93%E3%81%A8/">Rspecでseedデータを使うこと</a>
-              </li>
-            
-          
-            
-              <li class="post">
-                <a href="/blog/2025-02-03-jekyll%E3%82%92%E3%82%84%E3%82%81%E3%81%A6hugo%E3%81%AB%E3%81%97%E3%81%BE%E3%81%97%E3%81%9F/">JekyllをやめてHugoにしました</a>
               </li>
             
           

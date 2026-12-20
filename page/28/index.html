@@ -143,6 +143,73 @@
 
 <header>
   <h1 class="entry-title">
+    <a href="https://yoshitsugufujii.github.io/blog/2012-08-08-if%E6%96%87%E3%81%A7%E3%83%A1%E3%82%BD%E3%83%83%E3%83%89%E5%AE%9A%E7%BE%A9%E3%81%97%E3%81%9F%E3%82%8A%E3%81%97%E3%81%AA%E3%81%8B%E3%81%A3%E3%81%9F%E3%82%8A/">if文でメソッド定義したりしなかったり</a>
+  </h1>
+  <p class="meta"><span class="articleDate">Aug 8th, 2012</span>
+    
+    
+      <span class="tags">
+        
+      </span>
+    
+
+    
+  </p>
+</header>
+
+          
+            <p><p>表題の通り</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt"> 1
+</span><span class="lnt"> 2
+</span><span class="lnt"> 3
+</span><span class="lnt"> 4
+</span><span class="lnt"> 5
+</span><span class="lnt"> 6
+</span><span class="lnt"> 7
+</span><span class="lnt"> 8
+</span><span class="lnt"> 9
+</span><span class="lnt">10
+</span><span class="lnt">11
+</span><span class="lnt">12
+</span><span class="lnt">13
+</span><span class="lnt">14
+</span><span class="lnt">15
+</span><span class="lnt">16
+</span><span class="lnt">17
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-ruby" data-lang="ruby"><span class="line"><span class="cl"><span class="k">def</span> <span class="nf">hoge</span>
+</span></span><span class="line"><span class="cl">  <span class="nb">p</span> <span class="s2">&#34;hoge&#34;</span>
+</span></span><span class="line"><span class="cl"><span class="k">end</span> <span class="k">if</span> <span class="kp">true</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="n">hoge</span> <span class="c1"># =&gt; &#34;hoge&#34;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">def</span> <span class="nf">bar</span>
+</span></span><span class="line"><span class="cl">  <span class="nb">p</span> <span class="s2">&#34;bar&#34;</span>
+</span></span><span class="line"><span class="cl"><span class="k">end</span> <span class="k">if</span> <span class="kp">false</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="n">bar</span> <span class="c1"># =&gt; NameError: undefined local variable or method `bar&#39; for main:Object</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">def</span> <span class="nf">hogefuga</span>
+</span></span><span class="line"><span class="cl"> <span class="nb">puts</span> <span class="n">hoge</span> <span class="o">+</span> <span class="s2">&#34;fuga&#34;</span>
+</span></span><span class="line"><span class="cl"><span class="k">end</span> <span class="k">if</span> <span class="nb">respond_to?</span><span class="p">(</span><span class="n">hoge</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="n">hogefuga</span> <span class="c1"># =&gt; # hogefuga</span>
+</span></span></code></pre></td></tr></table>
+</div>
+</div></p>
+            
+          
+        </article>
+        
+        <article>
+          
+          
+
+<header>
+  <h1 class="entry-title">
     <a href="https://yoshitsugufujii.github.io/blog/2012-07-25-rails%E3%81%A7%E3%82%A2%E3%83%97%E3%83%AA%E3%82%B1%E3%83%BC%E3%82%B7%E3%83%A7%E3%83%B3%E5%90%8D%E3%81%8C%E5%8F%96%E3%82%8A%E3%81%9F%E3%81%84%E5%A0%B4%E5%90%88/">Railsでアプリケーション名が取りたい場合</a>
   </h1>
   <p class="meta"><span class="articleDate">Jul 25th, 2012</span>
@@ -575,50 +642,6 @@ jpmobile 1.0.0</p>
           
         </article>
         
-        <article>
-          
-          
-
-<header>
-  <h1 class="entry-title">
-    <a href="https://yoshitsugufujii.github.io/blog/2012-03-19-%E3%82%A2%E3%82%AF%E3%82%BB%E3%82%B9%E4%B8%AD%E3%81%AEurl%E5%8F%96%E5%BE%97%E3%81%A8%E3%83%9B%E3%82%B9%E3%83%88%E5%8F%96%E5%BE%97/">アクセス中のURL取得とホスト取得</a>
-  </h1>
-  <p class="meta"><span class="articleDate">Mar 19th, 2012</span>
-    
-    
-      <span class="tags">
-        
-      </span>
-    
-
-    
-  </p>
-</header>
-
-          
-            <p><p>アクセス中のURL取得</p>
-<div class="highlight"><div class="chroma">
-<table class="lntable"><tr><td class="lntd">
-<pre tabindex="0" class="chroma"><code><span class="lnt">1
-</span></code></pre></td>
-<td class="lntd">
-<pre tabindex="0" class="chroma"><code class="language-ruby" data-lang="ruby"><span class="line"><span class="cl"><span class="n">request</span><span class="o">.</span><span class="n">url</span> <span class="c1">#=&gt; &#34;http://localhost:3000/users/index&#34;</span>
-</span></span></code></pre></td></tr></table>
-</div>
-</div><p>アクセス中のホスト</p>
-<div class="highlight"><div class="chroma">
-<table class="lntable"><tr><td class="lntd">
-<pre tabindex="0" class="chroma"><code><span class="lnt">1
-</span></code></pre></td>
-<td class="lntd">
-<pre tabindex="0" class="chroma"><code class="language-ruby" data-lang="ruby"><span class="line"><span class="cl"><span class="n">request</span><span class="o">.</span><span class="n">host</span> <span class="c1">#=&gt; &#34;localhost&#34;</span>
-</span></span></code></pre></td></tr></table>
-</div>
-</div></p>
-            
-          
-        </article>
-        
       
       
       
@@ -795,6 +818,12 @@ jpmobile 1.0.0</p>
           
           
             
+              <li class="post">
+                <a href="/blog/2026-12-19-mdpeek/">AIが生成するMarkdownを読むのが辛くてmdpeekを作った</a>
+              </li>
+            
+          
+            
           
             
               <li class="post">
@@ -811,12 +840,6 @@ jpmobile 1.0.0</p>
             
               <li class="post">
                 <a href="/blog/2025-02-09-rspec%E3%81%A7seed%E3%83%87%E3%83%BC%E3%82%BF%E3%82%92%E4%BD%BF%E3%81%86%E3%81%93%E3%81%A8/">Rspecでseedデータを使うこと</a>
-              </li>
-            
-          
-            
-              <li class="post">
-                <a href="/blog/2025-02-03-jekyll%E3%82%92%E3%82%84%E3%82%81%E3%81%A6hugo%E3%81%AB%E3%81%97%E3%81%BE%E3%81%97%E3%81%9F/">JekyllをやめてHugoにしました</a>
               </li>
             
           
