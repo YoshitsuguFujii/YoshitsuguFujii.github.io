@@ -2,13 +2,34 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
   xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
+    <loc>https://yoshitsugufujii.github.io/tags/claude-code/</loc>
+    <lastmod>2026-12-18T10:00:00+09:00</lastmod>
+  </url><url>
+    <loc>https://yoshitsugufujii.github.io/tags/go/</loc>
+    <lastmod>2026-12-18T10:00:00+09:00</lastmod>
+  </url><url>
+    <loc>https://yoshitsugufujii.github.io/post/</loc>
+    <lastmod>2026-12-18T10:00:00+09:00</lastmod>
+  </url><url>
+    <loc>https://yoshitsugufujii.github.io/tags/</loc>
+    <lastmod>2026-12-18T10:00:00+09:00</lastmod>
+  </url><url>
+    <loc>https://yoshitsugufujii.github.io/tags/%E3%82%B3%E3%83%BC%E3%83%89%E3%83%AC%E3%83%93%E3%83%A5%E3%83%BC/</loc>
+    <lastmod>2026-12-18T10:00:00+09:00</lastmod>
+  </url><url>
+    <loc>https://yoshitsugufujii.github.io/tags/%E3%83%84%E3%83%BC%E3%83%AB/</loc>
+    <lastmod>2026-12-18T10:00:00+09:00</lastmod>
+  </url><url>
+    <loc>https://yoshitsugufujii.github.io/</loc>
+    <lastmod>2026-12-18T10:00:00+09:00</lastmod>
+  </url><url>
+    <loc>https://yoshitsugufujii.github.io/blog/2026-12-18-act-as-pr/</loc>
+    <lastmod>2026-12-18T10:00:00+09:00</lastmod>
+  </url><url>
     <loc>https://yoshitsugufujii.github.io/categories/</loc>
     <lastmod>2025-10-21T18:02:07+09:00</lastmod>
   </url><url>
     <loc>https://yoshitsugufujii.github.io/tags/hotwire/</loc>
-    <lastmod>2025-10-21T18:02:07+09:00</lastmod>
-  </url><url>
-    <loc>https://yoshitsugufujii.github.io/post/</loc>
     <lastmod>2025-10-21T18:02:07+09:00</lastmod>
   </url><url>
     <loc>https://yoshitsugufujii.github.io/tags/rails/</loc>
@@ -17,13 +38,7 @@
     <loc>https://yoshitsugufujii.github.io/blog/2025-10-21-rails%E3%82%92%E4%BD%BF%E3%81%A3%E3%81%9F%E9%96%8B%E7%99%BA%E3%81%A7%E6%9C%AC%E5%BD%93%E3%81%AB%E5%A4%A7%E4%BA%8B%E3%81%AA%E3%82%82%E3%81%AE/</loc>
     <lastmod>2025-10-21T18:02:07+09:00</lastmod>
   </url><url>
-    <loc>https://yoshitsugufujii.github.io/tags/</loc>
-    <lastmod>2025-10-21T18:02:07+09:00</lastmod>
-  </url><url>
     <loc>https://yoshitsugufujii.github.io/tags/web%E9%96%8B%E7%99%BA/</loc>
-    <lastmod>2025-10-21T18:02:07+09:00</lastmod>
-  </url><url>
-    <loc>https://yoshitsugufujii.github.io/</loc>
     <lastmod>2025-10-21T18:02:07+09:00</lastmod>
   </url><url>
     <loc>https://yoshitsugufujii.github.io/tags/%E3%83%97%E3%83%AC%E3%82%BC%E3%83%B3%E3%83%86%E3%83%BC%E3%82%B7%E3%83%A7%E3%83%B3/</loc>
