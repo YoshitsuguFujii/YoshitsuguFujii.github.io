@@ -143,6 +143,50 @@
 
 <header>
   <h1 class="entry-title">
+    <a href="https://yoshitsugufujii.github.io/blog/2018-03-12-%E6%9C%80%E5%BE%8C%E3%81%AB%E3%82%B5%E3%82%A4%E3%83%B3%E3%82%A2%E3%82%A6%E3%83%88%E3%81%97%E3%81%9F%E6%99%82%E9%96%93%E3%81%8C%E6%AC%B2%E3%81%97%E3%81%84/">最後にサインアウトした時間が欲しい</a>
+  </h1>
+  <p class="meta"><span class="articleDate">Mar 12th, 2018</span>
+    
+    
+      <span class="tags">
+        
+      </span>
+    
+
+    
+  </p>
+</header>
+
+          
+            <p><p>before_logoutというwardenのフックメソッドがあるのでそこに追加<br>
+自分はconfig/initializers/devise.rbに追加しちゃいました。</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span><span class="lnt">2
+</span><span class="lnt">3
+</span><span class="lnt">4
+</span><span class="lnt">5
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-ruby" data-lang="ruby"><span class="line"><span class="cl"><span class="no">Warden</span><span class="o">::</span><span class="no">Manager</span><span class="o">.</span><span class="n">before_logout</span> <span class="k">do</span> <span class="o">|</span><span class="n">user</span><span class="p">,</span><span class="n">auth</span><span class="p">,</span><span class="n">opts</span><span class="o">|</span>
+</span></span><span class="line"><span class="cl">  <span class="k">if</span> <span class="n">user</span><span class="o">.</span><span class="n">is_a?</span><span class="p">(</span><span class="no">User</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">    <span class="n">user</span><span class="o">.</span><span class="n">update_column</span><span class="p">(</span><span class="ss">:current_sign_out_at</span><span class="p">,</span> <span class="no">Time</span><span class="o">.</span><span class="n">current</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">  <span class="k">end</span>
+</span></span><span class="line"><span class="cl"><span class="k">end</span>
+</span></span></code></pre></td></tr></table>
+</div>
+</div></p>
+            
+          
+        </article>
+        
+        <article>
+          
+          
+
+<header>
+  <h1 class="entry-title">
     <a href="https://yoshitsugufujii.github.io/blog/2018-03-05-rails%E3%81%A7redirect_to%E3%81%8C%E5%91%BC%E3%81%B0%E3%82%8C%E3%81%9F%E3%81%8B%E5%88%A4%E5%AE%9A/">Railsでredirect_toが呼ばれたか判定</a>
   </h1>
   <p class="meta"><span class="articleDate">Mar 5th, 2018</span>
@@ -510,41 +554,6 @@ DBの日時はutcで保存して表示する時にユーザによって該当の
           
         </article>
         
-        <article>
-          
-          
-
-<header>
-  <h1 class="entry-title">
-    <a href="https://yoshitsugufujii.github.io/blog/2018-01-22-ridgepole%E3%81%AE%E9%83%A8%E5%88%86%E3%82%A4%E3%83%B3%E3%83%87%E3%83%83%E3%82%AF%E3%82%B9%E3%81%A7%E6%AF%8E%E5%9B%9Ecreate%E3%81%A8drop-index%E3%82%92%E3%81%95%E3%81%9B%E3%81%AA%E3%81%84%E6%9B%B8%E3%81%8D%E6%96%B9/">ridgepoleの部分インデックスで毎回createとdrop indexをさせない書き方</a>
-  </h1>
-  <p class="meta"><span class="articleDate">Jan 22th, 2018</span>
-    
-    
-      <span class="tags">
-        
-      </span>
-    
-
-    
-  </p>
-</header>
-
-          
-            <p><p>railsでparanoiaとか使っていて、<br>
-mysqlで論理削除にdeleted_atがnullかどうかで論理削除判定していると<br>
-dbのuniq indexで辛い感じになります。</p>
-<p>postgresqlでは部分インデックスなるものがあり、deleted_atがnullのものをuniq制約の条件に含めないとかいうことができます。</p>
-<p>
-<a href="https://www.postgresql.jp/document/9.2/html/indexes-partial.html" target="_blank" rel="noopener">部分インデックス</a></p></p>
-            
-              <footer>
-                <a href="https://yoshitsugufujii.github.io/blog/2018-01-22-ridgepole%E3%81%AE%E9%83%A8%E5%88%86%E3%82%A4%E3%83%B3%E3%83%87%E3%83%83%E3%82%AF%E3%82%B9%E3%81%A7%E6%AF%8E%E5%9B%9Ecreate%E3%81%A8drop-index%E3%82%92%E3%81%95%E3%81%9B%E3%81%AA%E3%81%84%E6%9B%B8%E3%81%8D%E6%96%B9/" rel="full-article">続き →</a>
-              </footer>
-            
-          
-        </article>
-        
       
       
       
@@ -721,11 +730,17 @@ dbのuniq indexで辛い感じになります。</p>
           
           
             
+          
+            
               <li class="post">
-                <a href="/blog/2026-12-20-herdr-memo/">AIと共同で使えるターミナルの付箋が欲しくてherdr-memoを作った</a>
+                <a href="/blog/2026-12-21-cctalk/">SlackからClaude CodeとCodexを操作するcctalkを作った</a>
               </li>
             
           
+            
+              <li class="post">
+                <a href="/blog/2026-12-20-herdr-memo/">AIと共同で使えるターミナルの付箋が欲しくてherdr-memoを作った</a>
+              </li>
             
           
             
@@ -737,12 +752,6 @@ dbのuniq indexで辛い感じになります。</p>
             
               <li class="post">
                 <a href="/blog/2026-12-18-act-as-pr/">差分を見たいだけなのにPRを作るのが嫌でact-as-prを作った</a>
-              </li>
-            
-          
-            
-              <li class="post">
-                <a href="/blog/2025-10-21-rails%E3%82%92%E4%BD%BF%E3%81%A3%E3%81%9F%E9%96%8B%E7%99%BA%E3%81%A7%E6%9C%AC%E5%BD%93%E3%81%AB%E5%A4%A7%E4%BA%8B%E3%81%AA%E3%82%82%E3%81%AE/">Railsを使った開発で本当に大事なもの</a>
               </li>
             
           

@@ -143,6 +143,52 @@
 
 <header>
   <h1 class="entry-title">
+    <a href="https://yoshitsugufujii.github.io/blog/2014-07-31-facebook%E3%81%A8%E3%81%AE%E3%82%A2%E3%83%97%E3%83%AA%E3%81%AE%E9%80%A3%E6%90%BA%E3%82%92%E8%A7%A3%E9%99%A4%E3%81%99%E3%82%8B/">Facebookとのアプリの連携を解除する</a>
+  </h1>
+  <p class="meta"><span class="articleDate">Jul 31th, 2014</span>
+    
+    
+      <span class="tags">
+        
+      </span>
+    
+
+    
+  </p>
+</header>
+
+          
+            <p><p>調べてみたら自分所のDBからFacebookの情報を消すだけのものが多くて、大元のFacebookのアプリ設定から削除するのがあんまり載ってなかったようなきがするので</p>
+<p>以下の感じで、連携解除ができます。</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span><span class="lnt">2
+</span><span class="lnt">3
+</span><span class="lnt">4
+</span><span class="lnt">5
+</span><span class="lnt">6
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-ruby" data-lang="ruby"><span class="line"><span class="cl"><span class="vg">$facebook</span> <span class="o">=</span> <span class="kp">new</span> <span class="no">Facebook</span><span class="p">(</span><span class="n">array</span><span class="p">(</span>
+</span></span><span class="line"><span class="cl"><span class="s1">&#39;appId&#39;</span> <span class="o">=&gt;</span> <span class="err">アプリの</span><span class="n">app_id</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl"><span class="s1">&#39;secret&#39;</span> <span class="o">=&gt;</span> <span class="err">アプリの</span><span class="n">app_secret</span>
+</span></span><span class="line"><span class="cl"><span class="p">));</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="vg">$facebook</span><span class="o">-&gt;</span><span class="n">api</span><span class="p">(</span><span class="s2">&#34;/me/permissions&#34;</span><span class="p">,</span> <span class="s2">&#34;delete&#34;</span><span class="p">,</span> <span class="n">array</span><span class="p">(</span><span class="s1">&#39;access_token&#39;</span> <span class="o">=&gt;</span> <span class="err">ユーザーのアクセストークン</span><span class="p">));</span>
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p>珍しくPHPでした。</p></p>
+            
+          
+        </article>
+        
+        <article>
+          
+          
+
+<header>
+  <h1 class="entry-title">
     <a href="https://yoshitsugufujii.github.io/blog/2014-05-27-s3%E3%81%8B%E3%82%89cli%E3%81%A7%E3%83%95%E3%82%A1%E3%82%A4%E3%83%AB%E3%82%92%E3%81%BE%E3%81%A8%E3%82%81%E3%81%A6%E8%90%BD%E3%81%A8%E3%81%97%E3%81%9F%E3%82%8A%E6%AD%A3%E8%A6%8F%E8%A1%A8%E7%8F%BE%E3%81%A7%E8%90%BD%E3%81%A8%E3%81%9B%E3%81%9F%E3%82%8A%E3%81%99%E3%82%8B%E3%83%84%E3%83%BC%E3%83%AB/">s3からcliでファイルをまとめて落としたり、正規表現で落とせたりするツール</a>
   </h1>
   <p class="meta"><span class="articleDate">May 27th, 2014</span>
@@ -1124,75 +1170,6 @@ CTRL + Z
           
         </article>
         
-        <article>
-          
-          
-
-<header>
-  <h1 class="entry-title">
-    <a href="https://yoshitsugufujii.github.io/blog/2013-12-11-%E5%A4%89%E6%95%B0%E3%81%AE%E5%88%9D%E6%9C%9F%E5%8C%96/">変数の初期化</a>
-  </h1>
-  <p class="meta"><span class="articleDate">Dec 11th, 2013</span>
-    
-    
-      <span class="tags">
-        
-      </span>
-    
-
-    
-  </p>
-</header>
-
-          
-            <p><p>clearなんてあったんや。<br>
-
-<a href="http://ref.xaio.jp/ruby/classes/array/clear" target="_blank" rel="noopener">http://ref.xaio.jp/ruby/classes/array/clear</a></p>
-<p>今まで</p>
-<div class="highlight"><div class="chroma">
-<table class="lntable"><tr><td class="lntd">
-<pre tabindex="0" class="chroma"><code><span class="lnt">1
-</span><span class="lnt">2
-</span></code></pre></td>
-<td class="lntd">
-<pre tabindex="0" class="chroma"><code class="language-ruby" data-lang="ruby"><span class="line"><span class="cl"><span class="n">array</span> <span class="o">=</span> <span class="o">[</span><span class="s2">&#34;hoge&#34;</span><span class="p">,</span> <span class="s2">&#34;fuga&#34;</span><span class="o">]</span>
-</span></span><span class="line"><span class="cl"><span class="n">array</span> <span class="o">=</span> <span class="o">[]</span>
-</span></span></code></pre></td></tr></table>
-</div>
-</div><p>ってやってたのが、</p>
-<div class="highlight"><div class="chroma">
-<table class="lntable"><tr><td class="lntd">
-<pre tabindex="0" class="chroma"><code><span class="lnt">1
-</span><span class="lnt">2
-</span></code></pre></td>
-<td class="lntd">
-<pre tabindex="0" class="chroma"><code class="language-ruby" data-lang="ruby"><span class="line"><span class="cl"><span class="n">array</span> <span class="o">=</span> <span class="o">[</span><span class="s2">&#34;hoge&#34;</span><span class="p">,</span> <span class="s2">&#34;fuga&#34;</span><span class="o">]</span>
-</span></span><span class="line"><span class="cl"><span class="n">array</span><span class="o">.</span><span class="n">clear</span> <span class="c1"># =&gt; []</span>
-</span></span></code></pre></td></tr></table>
-</div>
-</div><p>って書ける。より直感的ですね。</p>
-<p>ちなみに文字列もHashもあるみたいです。</p>
-<div class="highlight"><div class="chroma">
-<table class="lntable"><tr><td class="lntd">
-<pre tabindex="0" class="chroma"><code><span class="lnt">1
-</span><span class="lnt">2
-</span><span class="lnt">3
-</span><span class="lnt">4
-</span><span class="lnt">5
-</span></code></pre></td>
-<td class="lntd">
-<pre tabindex="0" class="chroma"><code class="language-ruby" data-lang="ruby"><span class="line"><span class="cl"><span class="nb">hash</span> <span class="o">=</span> <span class="p">{</span><span class="ss">hoge</span><span class="p">:</span> <span class="s2">&#34;fuga&#34;</span><span class="p">}</span>
-</span></span><span class="line"><span class="cl"><span class="nb">hash</span><span class="o">.</span><span class="n">clear</span> <span class="c1"># {}</span>
-</span></span><span class="line"><span class="cl">
-</span></span><span class="line"><span class="cl"><span class="n">str</span> <span class="o">=</span> <span class="s2">&#34;fugafufa&#34;</span>
-</span></span><span class="line"><span class="cl"><span class="n">str</span><span class="o">.</span><span class="n">clar</span> <span class="c1"># =&gt; &#34;&#34;</span>
-</span></span></code></pre></td></tr></table>
-</div>
-</div><p>へー。</p></p>
-            
-          
-        </article>
-        
       
       
       
@@ -1369,11 +1346,17 @@ CTRL + Z
           
           
             
+          
+            
               <li class="post">
-                <a href="/blog/2026-12-20-herdr-memo/">AIと共同で使えるターミナルの付箋が欲しくてherdr-memoを作った</a>
+                <a href="/blog/2026-12-21-cctalk/">SlackからClaude CodeとCodexを操作するcctalkを作った</a>
               </li>
             
           
+            
+              <li class="post">
+                <a href="/blog/2026-12-20-herdr-memo/">AIと共同で使えるターミナルの付箋が欲しくてherdr-memoを作った</a>
+              </li>
             
           
             
@@ -1385,12 +1368,6 @@ CTRL + Z
             
               <li class="post">
                 <a href="/blog/2026-12-18-act-as-pr/">差分を見たいだけなのにPRを作るのが嫌でact-as-prを作った</a>
-              </li>
-            
-          
-            
-              <li class="post">
-                <a href="/blog/2025-10-21-rails%E3%82%92%E4%BD%BF%E3%81%A3%E3%81%9F%E9%96%8B%E7%99%BA%E3%81%A7%E6%9C%AC%E5%BD%93%E3%81%AB%E5%A4%A7%E4%BA%8B%E3%81%AA%E3%82%82%E3%81%AE/">Railsを使った開発で本当に大事なもの</a>
               </li>
             
           

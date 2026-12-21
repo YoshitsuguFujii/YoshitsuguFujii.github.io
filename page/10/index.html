@@ -143,6 +143,37 @@
 
 <header>
   <h1 class="entry-title">
+    <a href="https://yoshitsugufujii.github.io/blog/2018-05-08-devise%E3%81%A1%E3%82%87%E3%81%A3%E3%81%A8%E3%81%97%E3%81%9Ftips%EF%BC%92%E3%81%A4/">Deviseちょっとしたtips２つ</a>
+  </h1>
+  <p class="meta"><span class="articleDate">May 8th, 2018</span>
+    
+    
+      <span class="tags">
+        
+      </span>
+    
+
+    
+  </p>
+</header>
+
+          
+            <p><p>
+<a href="https://github.com/plataformatec/devise" target="_blank" rel="noopener">Devise</a>の小技２つです。</p></p>
+            
+              <footer>
+                <a href="https://yoshitsugufujii.github.io/blog/2018-05-08-devise%E3%81%A1%E3%82%87%E3%81%A3%E3%81%A8%E3%81%97%E3%81%9Ftips%EF%BC%92%E3%81%A4/" rel="full-article">続き →</a>
+              </footer>
+            
+          
+        </article>
+        
+        <article>
+          
+          
+
+<header>
+  <h1 class="entry-title">
     <a href="https://yoshitsugufujii.github.io/blog/2018-05-07-%E5%B9%B3%E5%A1%9A%E6%96%B0%E6%B8%AF-%E7%A8%9A%E9%AE%8E-%E5%B0%8F%E3%82%B5%E3%83%90-%E3%83%95%E3%82%B0/">平塚新港 稚鮎 小サバ フグ</a>
   </h1>
   <p class="meta"><span class="articleDate">May 7th, 2018</span>
@@ -499,50 +530,6 @@ FilocoのManilaはちょっと気になってます。</p>
           
         </article>
         
-        <article>
-          
-          
-
-<header>
-  <h1 class="entry-title">
-    <a href="https://yoshitsugufujii.github.io/blog/2018-03-12-%E6%9C%80%E5%BE%8C%E3%81%AB%E3%82%B5%E3%82%A4%E3%83%B3%E3%82%A2%E3%82%A6%E3%83%88%E3%81%97%E3%81%9F%E6%99%82%E9%96%93%E3%81%8C%E6%AC%B2%E3%81%97%E3%81%84/">最後にサインアウトした時間が欲しい</a>
-  </h1>
-  <p class="meta"><span class="articleDate">Mar 12th, 2018</span>
-    
-    
-      <span class="tags">
-        
-      </span>
-    
-
-    
-  </p>
-</header>
-
-          
-            <p><p>before_logoutというwardenのフックメソッドがあるのでそこに追加<br>
-自分はconfig/initializers/devise.rbに追加しちゃいました。</p>
-<div class="highlight"><div class="chroma">
-<table class="lntable"><tr><td class="lntd">
-<pre tabindex="0" class="chroma"><code><span class="lnt">1
-</span><span class="lnt">2
-</span><span class="lnt">3
-</span><span class="lnt">4
-</span><span class="lnt">5
-</span></code></pre></td>
-<td class="lntd">
-<pre tabindex="0" class="chroma"><code class="language-ruby" data-lang="ruby"><span class="line"><span class="cl"><span class="no">Warden</span><span class="o">::</span><span class="no">Manager</span><span class="o">.</span><span class="n">before_logout</span> <span class="k">do</span> <span class="o">|</span><span class="n">user</span><span class="p">,</span><span class="n">auth</span><span class="p">,</span><span class="n">opts</span><span class="o">|</span>
-</span></span><span class="line"><span class="cl">  <span class="k">if</span> <span class="n">user</span><span class="o">.</span><span class="n">is_a?</span><span class="p">(</span><span class="no">User</span><span class="p">)</span>
-</span></span><span class="line"><span class="cl">    <span class="n">user</span><span class="o">.</span><span class="n">update_column</span><span class="p">(</span><span class="ss">:current_sign_out_at</span><span class="p">,</span> <span class="no">Time</span><span class="o">.</span><span class="n">current</span><span class="p">)</span>
-</span></span><span class="line"><span class="cl">  <span class="k">end</span>
-</span></span><span class="line"><span class="cl"><span class="k">end</span>
-</span></span></code></pre></td></tr></table>
-</div>
-</div></p>
-            
-          
-        </article>
-        
       
       
       
@@ -719,11 +706,17 @@ FilocoのManilaはちょっと気になってます。</p>
           
           
             
+          
+            
               <li class="post">
-                <a href="/blog/2026-12-20-herdr-memo/">AIと共同で使えるターミナルの付箋が欲しくてherdr-memoを作った</a>
+                <a href="/blog/2026-12-21-cctalk/">SlackからClaude CodeとCodexを操作するcctalkを作った</a>
               </li>
             
           
+            
+              <li class="post">
+                <a href="/blog/2026-12-20-herdr-memo/">AIと共同で使えるターミナルの付箋が欲しくてherdr-memoを作った</a>
+              </li>
             
           
             
@@ -735,12 +728,6 @@ FilocoのManilaはちょっと気になってます。</p>
             
               <li class="post">
                 <a href="/blog/2026-12-18-act-as-pr/">差分を見たいだけなのにPRを作るのが嫌でact-as-prを作った</a>
-              </li>
-            
-          
-            
-              <li class="post">
-                <a href="/blog/2025-10-21-rails%E3%82%92%E4%BD%BF%E3%81%A3%E3%81%9F%E9%96%8B%E7%99%BA%E3%81%A7%E6%9C%AC%E5%BD%93%E3%81%AB%E5%A4%A7%E4%BA%8B%E3%81%AA%E3%82%82%E3%81%AE/">Railsを使った開発で本当に大事なもの</a>
               </li>
             
           

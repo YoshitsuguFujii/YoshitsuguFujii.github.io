@@ -6,8 +6,15 @@
     <description>Recent content in ツール on なんとなく日々徒然と</description>
     <generator>Hugo</generator>
     <language>ja</language>
-    <lastBuildDate>Sun, 20 Dec 2026 11:00:00 +0900</lastBuildDate>
+    <lastBuildDate>Mon, 21 Dec 2026 10:00:00 +0900</lastBuildDate>
     <atom:link href="https://yoshitsugufujii.github.io/tags/%E3%83%84%E3%83%BC%E3%83%AB/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>SlackからClaude CodeとCodexを操作するcctalkを作った</title>
+      <link>https://yoshitsugufujii.github.io/blog/2026-12-21-cctalk/</link>
+      <pubDate>Mon, 21 Dec 2026 10:00:00 +0900</pubDate>
+      <guid>https://yoshitsugufujii.github.io/blog/2026-12-21-cctalk/</guid>
+      <description>&lt;p&gt;トイレやお風呂、外出先でも、Claude CodeやCodexに指示を出したい。&lt;/p&gt;</description>
+    </item>
     <item>
       <title>AIと共同で使えるターミナルの付箋が欲しくてherdr-memoを作った</title>
       <link>https://yoshitsugufujii.github.io/blog/2026-12-20-herdr-memo/</link>

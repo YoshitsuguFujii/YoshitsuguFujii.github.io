@@ -143,6 +143,42 @@
 
 <header>
   <h1 class="entry-title">
+    <a href="https://yoshitsugufujii.github.io/blog/2012-02-24-sql%E3%81%AE%E5%AE%9F%E8%A1%8C/">sqlの実行。</a>
+  </h1>
+  <p class="meta"><span class="articleDate">Feb 24th, 2012</span>
+    
+    
+      <span class="tags">
+        
+      </span>
+    
+
+    
+  </p>
+</header>
+
+          
+            <p><div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span><span class="lnt">2
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-ruby" data-lang="ruby"><span class="line"><span class="cl"><span class="no">ActiveRecord</span><span class="o">::</span><span class="no">Base</span><span class="o">.</span><span class="n">connection</span><span class="o">.</span><span class="n">execute</span><span class="p">(</span><span class="s2">&#34;drop table foo&#34;</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl"><span class="no">Model</span><span class="o">.</span><span class="n">connection</span><span class="o">..</span><span class="n">execute</span><span class="p">(</span><span class="s2">&#34;drop table foo&#34;</span><span class="p">)</span>
+</span></span></code></pre></td></tr></table>
+</div>
+</div></p>
+            
+          
+        </article>
+        
+        <article>
+          
+          
+
+<header>
+  <h1 class="entry-title">
     <a href="https://yoshitsugufujii.github.io/blog/2012-02-23-%E3%83%86%E3%83%BC%E3%83%96%E3%83%AB%E3%81%AE%E4%B8%80%E8%A6%A7%E3%82%92%E5%8F%96%E5%BE%97/">テーブルの一覧を取得</a>
   </h1>
   <p class="meta"><span class="articleDate">Feb 23th, 2012</span>
@@ -685,105 +721,6 @@ alias 新しいメソッド名 古いメソッド名<br>
           
         </article>
         
-        <article>
-          
-          
-
-<header>
-  <h1 class="entry-title">
-    <a href="https://yoshitsugufujii.github.io/blog/2012-02-07-ruby%E3%81%AE%E3%82%AA%E3%83%BC%E3%83%97%E3%83%B3%E3%82%AF%E3%83%A9%E3%82%B9/">rubyのオープンクラス</a>
-  </h1>
-  <p class="meta"><span class="articleDate">Feb 7th, 2012</span>
-    
-    
-      <span class="tags">
-        
-      </span>
-    
-
-    
-  </p>
-</header>
-
-          
-            <p><p>rubyのオープンクラス</p>
-<div class="highlight"><div class="chroma">
-<table class="lntable"><tr><td class="lntd">
-<pre tabindex="0" class="chroma"><code><span class="lnt"> 1
-</span><span class="lnt"> 2
-</span><span class="lnt"> 3
-</span><span class="lnt"> 4
-</span><span class="lnt"> 5
-</span><span class="lnt"> 6
-</span><span class="lnt"> 7
-</span><span class="lnt"> 8
-</span><span class="lnt"> 9
-</span><span class="lnt">10
-</span><span class="lnt">11
-</span><span class="lnt">12
-</span><span class="lnt">13
-</span><span class="lnt">14
-</span><span class="lnt">15
-</span><span class="lnt">16
-</span><span class="lnt">17
-</span><span class="lnt">18
-</span><span class="lnt">19
-</span></code></pre></td>
-<td class="lntd">
-<pre tabindex="0" class="chroma"><code class="language-ruby" data-lang="ruby"><span class="line"><span class="cl"><span class="k">class</span> <span class="nc">Hoge</span>
-</span></span><span class="line"><span class="cl">  <span class="k">def</span> <span class="nf">aaa</span>
-</span></span><span class="line"><span class="cl">    <span class="nb">p</span> <span class="s2">&#34;aaa&#34;</span>
-</span></span><span class="line"><span class="cl">  <span class="k">end</span>
-</span></span><span class="line"><span class="cl"><span class="k">end</span>
-</span></span><span class="line"><span class="cl">
-</span></span><span class="line"><span class="cl">
-</span></span><span class="line"><span class="cl"><span class="n">hoge</span> <span class="o">=</span> <span class="no">Hoge</span><span class="o">.</span><span class="n">new</span>
-</span></span><span class="line"><span class="cl">
-</span></span><span class="line"><span class="cl"><span class="n">hoge</span><span class="o">.</span><span class="n">methods</span><span class="o">.</span><span class="n">grep</span><span class="p">(</span><span class="sr">/aaa/</span><span class="p">)</span> <span class="c1"># =&gt; [:aaa]</span>
-</span></span><span class="line"><span class="cl">
-</span></span><span class="line"><span class="cl">
-</span></span><span class="line"><span class="cl"><span class="k">class</span> <span class="nc">Hoge</span>
-</span></span><span class="line"><span class="cl">  <span class="k">def</span> <span class="nf">bbb</span>
-</span></span><span class="line"><span class="cl">    <span class="nb">p</span> <span class="s2">&#34;bbb&#34;</span>
-</span></span><span class="line"><span class="cl">  <span class="k">end</span>
-</span></span><span class="line"><span class="cl"><span class="k">end</span>
-</span></span><span class="line"><span class="cl">
-</span></span><span class="line"><span class="cl"><span class="n">hoge</span><span class="o">.</span><span class="n">methods</span><span class="o">.</span><span class="n">grep</span><span class="p">(</span><span class="sr">/aaa|bbb/</span><span class="p">)</span> <span class="c1"># =&gt; [:aaa, :bbb]</span>
-</span></span></code></pre></td></tr></table>
-</div>
-</div><p>一度定義済みのクラスHogeに再度Hogeを定義している。<br>
-Hogeが定義されていると、二回目の呼び出しでは一回目の呼び出しのHogeが呼ばれ<br>
-そこにメソッドbbbが追加される。</p>
-<p>当然String等の既存クラスにも対応。</p>
-<div class="highlight"><div class="chroma">
-<table class="lntable"><tr><td class="lntd">
-<pre tabindex="0" class="chroma"><code><span class="lnt">1
-</span><span class="lnt">2
-</span><span class="lnt">3
-</span><span class="lnt">4
-</span><span class="lnt">5
-</span><span class="lnt">6
-</span><span class="lnt">7
-</span><span class="lnt">8
-</span><span class="lnt">9
-</span></code></pre></td>
-<td class="lntd">
-<pre tabindex="0" class="chroma"><code class="language-ruby" data-lang="ruby"><span class="line"><span class="cl"><span class="k">class</span> <span class="nc">String</span>
-</span></span><span class="line"><span class="cl">  <span class="k">def</span> <span class="nf">aaa</span>
-</span></span><span class="line"><span class="cl">    <span class="nb">p</span> <span class="s2">&#34;aaa&#34;</span>
-</span></span><span class="line"><span class="cl">  <span class="k">end</span>
-</span></span><span class="line"><span class="cl"><span class="k">end</span>
-</span></span><span class="line"><span class="cl">
-</span></span><span class="line"><span class="cl"><span class="n">str</span> <span class="o">=</span> <span class="s2">&#34;fuga&#34;</span>
-</span></span><span class="line"><span class="cl"><span class="n">str</span><span class="o">.</span><span class="n">methods</span><span class="o">.</span><span class="n">grep</span><span class="p">(</span><span class="sr">/aaa/</span><span class="p">)</span> <span class="c1"># =&gt; [:aaa]</span>
-</span></span><span class="line"><span class="cl"><span class="nb">p</span> <span class="n">str</span><span class="o">.</span><span class="n">aaa</span> <span class="c1"># =&gt; &#34;aaa&#34;</span>
-</span></span></code></pre></td></tr></table>
-</div>
-</div></p>
-            
-          
-        </article>
-        
       
       
       
@@ -960,11 +897,17 @@ Hogeが定義されていると、二回目の呼び出しでは一回目の呼�
           
           
             
+          
+            
               <li class="post">
-                <a href="/blog/2026-12-20-herdr-memo/">AIと共同で使えるターミナルの付箋が欲しくてherdr-memoを作った</a>
+                <a href="/blog/2026-12-21-cctalk/">SlackからClaude CodeとCodexを操作するcctalkを作った</a>
               </li>
             
           
+            
+              <li class="post">
+                <a href="/blog/2026-12-20-herdr-memo/">AIと共同で使えるターミナルの付箋が欲しくてherdr-memoを作った</a>
+              </li>
             
           
             
@@ -976,12 +919,6 @@ Hogeが定義されていると、二回目の呼び出しでは一回目の呼�
             
               <li class="post">
                 <a href="/blog/2026-12-18-act-as-pr/">差分を見たいだけなのにPRを作るのが嫌でact-as-prを作った</a>
-              </li>
-            
-          
-            
-              <li class="post">
-                <a href="/blog/2025-10-21-rails%E3%82%92%E4%BD%BF%E3%81%A3%E3%81%9F%E9%96%8B%E7%99%BA%E3%81%A7%E6%9C%AC%E5%BD%93%E3%81%AB%E5%A4%A7%E4%BA%8B%E3%81%AA%E3%82%82%E3%81%AE/">Railsを使った開発で本当に大事なもの</a>
               </li>
             
           

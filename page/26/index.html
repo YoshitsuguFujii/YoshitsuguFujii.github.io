@@ -143,6 +143,75 @@
 
 <header>
   <h1 class="entry-title">
+    <a href="https://yoshitsugufujii.github.io/blog/2013-06-20-ransack%E3%82%92%E4%BD%BF%E3%81%A3%E3%81%9Fpolymorphic%E9%96%A2%E9%80%A3%E3%81%AE%E3%83%A2%E3%83%87%E3%83%AB%E3%81%AE%E6%A4%9C%E7%B4%A2%E5%87%A6%E7%90%86/">ransackを使ったpolymorphic関連のモデルの検索処理</a>
+  </h1>
+  <p class="meta"><span class="articleDate">Jun 20th, 2013</span>
+    
+    
+      <span class="tags">
+        
+      </span>
+    
+
+    
+  </p>
+</header>
+
+          
+            <p><p>polymorphic関連のモデルの検索処理をransack使って書いていて、どうやるんだ？<br>
+ってなった。答えはここにあった。<br>
+
+<a href="http://stackoverflow.com/questions/13077954/does-ransack-support-the-same-polymorhpic-belongs-to-associations-in-its-searche" target="_blank" rel="noopener">http://stackoverflow.com/questions/13077954/does-ransack-support-the-same-polymorhpic-belongs-to-associations-in-its-searche</a></p>
+<p>polymorphicに関してのわかりやすい説明はこちらのサイトで。</p>
+<p>
+<a href="http://shirusu-ni-tarazu.hatenablog.jp/entry/2012/11/04/173742" target="_blank" rel="noopener">http://shirusu-ni-tarazu.hatenablog.jp/entry/2012/11/04/173742</a></p>
+<p>説明にもここの情報を使わせていただきます。</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt"> 1
+</span><span class="lnt"> 2
+</span><span class="lnt"> 3
+</span><span class="lnt"> 4
+</span><span class="lnt"> 5
+</span><span class="lnt"> 6
+</span><span class="lnt"> 7
+</span><span class="lnt"> 8
+</span><span class="lnt"> 9
+</span><span class="lnt">10
+</span><span class="lnt">11
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-ruby" data-lang="ruby"><span class="line"><span class="cl"><span class="k">class</span> <span class="nc">Image</span> <span class="o">&lt;</span> <span class="no">ActiveRecord</span><span class="o">::</span><span class="no">Base</span>
+</span></span><span class="line"><span class="cl">  <span class="n">belongs_to</span> <span class="ss">:imageable</span><span class="p">,</span> <span class="ss">:polymorphic</span> <span class="o">=&gt;</span> <span class="kp">true</span>
+</span></span><span class="line"><span class="cl"><span class="k">end</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">class</span> <span class="nc">Company</span> <span class="o">&lt;</span> <span class="no">ActiveRecord</span><span class="o">::</span><span class="no">Base</span>
+</span></span><span class="line"><span class="cl">  <span class="n">has_many</span> <span class="ss">:images</span><span class="p">,</span> <span class="ss">:as</span> <span class="o">=&gt;</span> <span class="ss">:imageable</span>
+</span></span><span class="line"><span class="cl"><span class="k">end</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">class</span> <span class="nc">User</span> <span class="o">&lt;</span> <span class="no">ActiveRecord</span><span class="o">::</span><span class="no">Base</span>
+</span></span><span class="line"><span class="cl">  <span class="n">has_many</span> <span class="ss">:images</span><span class="p">,</span> <span class="ss">:as</span> <span class="o">=&gt;</span> <span class="ss">:imageable</span>
+</span></span><span class="line"><span class="cl"><span class="k">end</span>
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p>#Imageからみた検索</p>
+<h1 id="companyの名前のlike検索">companyの名前のlike検索</h1>
+<p>f.text  _field :imageable  _of  _Company  _type  _name  _cont</p>
+<p>#Imageからみた検索</p>
+<h1 id="userの名前のlike検索">userの名前のlike検索</h1>
+<p>f.text  _field :imageable  _of  _User  _type  _name  _cont</p>
+<p>polymorphic名 of 検索したいクラス名 + type + 検索対象列 + 条件<br>
+で検索できるみたい。</p></p>
+            
+          
+        </article>
+        
+        <article>
+          
+          
+
+<header>
+  <h1 class="entry-title">
     <a href="https://yoshitsugufujii.github.io/blog/2013-05-23-padrino%E3%81%A7%E3%82%B3%E3%83%B3%E3%83%88%E3%83%AD%E3%83%BC%E3%83%A9%E5%90%8D%E3%81%A8%E3%82%A2%E3%82%AF%E3%82%B7%E3%83%A7%E3%83%B3%E5%90%8D/">padrinoでコントローラ名とアクション名</a>
   </h1>
   <p class="meta"><span class="articleDate">May 23th, 2013</span>
@@ -687,50 +756,6 @@ PC起動してからの経過時間。<br>
           
         </article>
         
-        <article>
-          
-          
-
-<header>
-  <h1 class="entry-title">
-    <a href="https://yoshitsugufujii.github.io/blog/2013-02-25-pow%E3%81%A8powder%E3%82%92%E4%BD%BF%E3%81%8A%E3%81%86%E3%81%A8%E3%81%97%E3%81%9F%E3%82%89%E3%81%9A%E3%81%A3%E3%81%A8%E6%8E%A5%E7%B6%9A%E4%B8%AD%E3%81%A7%E4%BD%95%E3%82%82%E8%A1%A8%E7%A4%BA%E3%81%95%E3%82%8C%E3%81%AA%E3%81%8B%E3%81%A3%E3%81%9F/">powとpowderを使おうとしたら、ずっと接続中で何も表示されなかった</a>
-  </h1>
-  <p class="meta"><span class="articleDate">Feb 25th, 2013</span>
-    
-    
-      <span class="tags">
-        
-      </span>
-    
-
-    
-  </p>
-</header>
-
-          
-            <p><p>という現象</p>
-<p>powのログを見てみる。<br>
-場所は  $HOME/Library/Logs/Pow/apps/your  _appname.log</p>
-<div class="highlight"><div class="chroma">
-<table class="lntable"><tr><td class="lntd">
-<pre tabindex="0" class="chroma"><code><span class="lnt">1
-</span><span class="lnt">2
-</span><span class="lnt">3
-</span><span class="lnt">4
-</span></code></pre></td>
-<td class="lntd">
-<pre tabindex="0" class="chroma"><code class="language-ruby" data-lang="ruby"><span class="line"><span class="cl"><span class="o">[</span><span class="no">Wed</span> <span class="no">Feb</span> <span class="mi">20</span> <span class="mi">2013</span> <span class="mi">17</span><span class="p">:</span><span class="mi">35</span><span class="p">:</span><span class="mi">57</span> <span class="no">GMT</span><span class="o">+</span><span class="mi">0900</span> <span class="p">(</span><span class="no">JST</span><span class="p">)</span><span class="o">]</span> <span class="no">DEBUG</span> <span class="n">nack</span> <span class="n">worker</span> <span class="mi">2833</span> <span class="n">spawned</span>
-</span></span><span class="line"><span class="cl"><span class="o">[</span><span class="no">Wed</span> <span class="no">Feb</span> <span class="mi">20</span> <span class="mi">2013</span> <span class="mi">17</span><span class="p">:</span><span class="mi">35</span><span class="p">:</span><span class="mi">57</span> <span class="no">GMT</span><span class="o">+</span><span class="mi">0900</span> <span class="p">(</span><span class="no">JST</span><span class="p">)</span><span class="o">]</span> <span class="no">WARNING</span> <span class="no">Could</span> <span class="ow">not</span> <span class="n">find</span> <span class="n">i18n</span><span class="o">-</span><span class="mi">0</span><span class="o">.</span><span class="mi">6</span><span class="o">.</span><span class="mi">1</span> <span class="k">in</span> <span class="n">any</span> <span class="n">of</span> <span class="n">the</span> <span class="n">sources</span>
-</span></span><span class="line"><span class="cl"><span class="o">[</span><span class="no">Wed</span> <span class="no">Feb</span> <span class="mi">20</span> <span class="mi">2013</span> <span class="mi">17</span><span class="p">:</span><span class="mi">35</span><span class="p">:</span><span class="mi">57</span> <span class="no">GMT</span><span class="o">+</span><span class="mi">0900</span> <span class="p">(</span><span class="no">JST</span><span class="p">)</span><span class="o">]</span> <span class="no">WARNING</span> <span class="no">Try</span> <span class="n">running</span> <span class="sb">`bundle install`</span><span class="o">.</span>
-</span></span><span class="line"><span class="cl"><span class="o">[</span><span class="no">Wed</span> <span class="no">Feb</span> <span class="mi">20</span> <span class="mi">2013</span> <span class="mi">17</span><span class="p">:</span><span class="mi">35</span><span class="p">:</span><span class="mi">57</span> <span class="no">GMT</span><span class="o">+</span><span class="mi">0900</span> <span class="p">(</span><span class="no">JST</span><span class="p">)</span><span class="o">]</span> <span class="no">DEBUG</span> <span class="n">nack</span> <span class="n">worker</span> <span class="n">exited</span>
-</span></span></code></pre></td></tr></table>
-</div>
-</div><p>むむ？ないって言われてる。と思ってアプリのルートみたら、.rvmrcおいてなかった。<br>
-置いてみたら直りましたというひどいミス・・・</p></p>
-            
-          
-        </article>
-        
       
       
       
@@ -907,11 +932,17 @@ PC起動してからの経過時間。<br>
           
           
             
+          
+            
               <li class="post">
-                <a href="/blog/2026-12-20-herdr-memo/">AIと共同で使えるターミナルの付箋が欲しくてherdr-memoを作った</a>
+                <a href="/blog/2026-12-21-cctalk/">SlackからClaude CodeとCodexを操作するcctalkを作った</a>
               </li>
             
           
+            
+              <li class="post">
+                <a href="/blog/2026-12-20-herdr-memo/">AIと共同で使えるターミナルの付箋が欲しくてherdr-memoを作った</a>
+              </li>
             
           
             
@@ -923,12 +954,6 @@ PC起動してからの経過時間。<br>
             
               <li class="post">
                 <a href="/blog/2026-12-18-act-as-pr/">差分を見たいだけなのにPRを作るのが嫌でact-as-prを作った</a>
-              </li>
-            
-          
-            
-              <li class="post">
-                <a href="/blog/2025-10-21-rails%E3%82%92%E4%BD%BF%E3%81%A3%E3%81%9F%E9%96%8B%E7%99%BA%E3%81%A7%E6%9C%AC%E5%BD%93%E3%81%AB%E5%A4%A7%E4%BA%8B%E3%81%AA%E3%82%82%E3%81%AE/">Railsを使った開発で本当に大事なもの</a>
               </li>
             
           

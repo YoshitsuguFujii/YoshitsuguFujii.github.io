@@ -143,6 +143,129 @@
 
 <header>
   <h1 class="entry-title">
+    <a href="https://yoshitsugufujii.github.io/blog/2013-10-28-mac%E3%82%92marvericks%E3%81%AB%E3%81%97%E3%81%9F%E3%82%89rails-server%E5%8B%95%E3%81%8B%E3%81%AA%E3%81%8F%E3%81%AA%E3%81%A3%E3%81%9F/">macをmarvericksにしたら、rails server動かなくなった</a>
+  </h1>
+  <p class="meta"><span class="articleDate">Oct 28th, 2013</span>
+    
+    
+      <span class="tags">
+        
+      </span>
+    
+
+    
+  </p>
+</header>
+
+          
+            <p><p>色々と必要ないものとかもありそうだけど、やったこと全部書く</p>
+<p>なにはともかく<br>
+xcodeのcommand line toolの入れなおし</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-ruby" data-lang="ruby"><span class="line"><span class="cl"><span class="n">xcode</span><span class="o">-</span><span class="nb">select</span> <span class="o">--</span><span class="n">install</span>
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p>んで、開発中のrailsディレクトリでrails serverしようとしたら動かない。<br>
+とりあえず再bundle installしなおしてみる。</p>
+<p>nokogiriのインストールでlibxmlがどうこうってエラーでたから</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span><span class="lnt">2
+</span><span class="lnt">3
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-ruby" data-lang="ruby"><span class="line"><span class="cl"><span class="o">~</span><span class="sr">/.rbenv/</span><span class="n">versions</span><span class="o">/</span><span class="mi">2</span><span class="o">.</span><span class="mi">0</span><span class="o">.</span><span class="mi">0</span><span class="o">-</span><span class="n">p247</span><span class="o">/</span><span class="n">lib</span><span class="o">/</span><span class="n">ruby</span><span class="o">/</span><span class="n">gems</span><span class="o">/</span><span class="mi">2</span><span class="o">.</span><span class="mi">0</span><span class="o">.</span><span class="mi">0</span><span class="o">/</span><span class="n">gems</span><span class="o">/</span><span class="n">nokogiri</span><span class="o">-</span><span class="mi">1</span><span class="o">.</span><span class="mi">6</span><span class="o">.</span><span class="mi">0</span><span class="o">/</span><span class="n">ext</span><span class="o">/</span><span class="n">nokogiri</span><span class="o">/</span><span class="n">tmp</span><span class="o">/</span><span class="n">i686</span><span class="o">-</span><span class="n">apple</span><span class="o">-</span><span class="n">darwin11</span><span class="o">/</span><span class="n">ports</span><span class="o">/</span><span class="n">libxml2</span><span class="o">/</span><span class="mi">2</span><span class="o">.</span><span class="mi">8</span><span class="o">.</span><span class="mi">0</span><span class="o">/</span><span class="n">libxml2</span><span class="o">-</span><span class="mi">2</span><span class="o">.</span><span class="mi">8</span><span class="o">.</span><span class="mi">0</span>
+</span></span><span class="line"><span class="cl"><span class="n">sudo</span> <span class="n">make</span> <span class="n">clean</span>
+</span></span><span class="line"><span class="cl"><span class="n">sudo</span> <span class="n">make</span>
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p>したらbundle installが成功。</p>
+<p>でもrails serverしたら</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-ruby" data-lang="ruby"><span class="line"><span class="cl"><span class="no">Could</span> <span class="ow">not</span> <span class="n">find</span> <span class="n">libv8</span><span class="o">-</span><span class="mi">3</span><span class="o">.</span><span class="mi">11</span><span class="o">.</span><span class="mi">8</span><span class="o">.</span><span class="mi">17</span> <span class="k">in</span> <span class="n">any</span> <span class="n">of</span> <span class="n">the</span> <span class="n">sources</span>
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p>って出る。</p>
+<p>まず</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-ruby" data-lang="ruby"><span class="line"><span class="cl"><span class="n">brew</span> <span class="n">update</span>
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p>brew updateでこんなエラーが出た</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-ruby" data-lang="ruby"><span class="line"><span class="cl"><span class="ss">Error</span><span class="p">:</span> <span class="no">Failure</span> <span class="k">while</span> <span class="ss">executing</span><span class="p">:</span> <span class="n">git</span> <span class="n">pull</span> <span class="o">-</span><span class="n">q</span> <span class="n">origin</span> <span class="n">refs</span><span class="o">/</span><span class="n">heads</span><span class="o">/</span><span class="ss">master</span><span class="p">:</span><span class="n">refs</span><span class="o">/</span><span class="n">remotes</span><span class="o">/</span><span class="n">origin</span><span class="o">/</span><span class="n">master</span>
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p>pullできないみたいなので、ここを見つつ以下の様なことをやる。<br>
+
+<a href="http://d.conma.me/entry/20120301/1330613125" target="_blank" rel="noopener">http://d.conma.me/entry/20120301/1330613125</a></p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span><span class="lnt">2
+</span><span class="lnt">3
+</span><span class="lnt">4
+</span><span class="lnt">5
+</span><span class="lnt">6
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-ruby" data-lang="ruby"><span class="line"><span class="cl"><span class="n">cd</span> <span class="sb">`brew --prefix`</span>
+</span></span><span class="line"><span class="cl"><span class="n">git</span> <span class="n">reset</span> <span class="o">--</span><span class="n">hard</span> <span class="n">origin</span><span class="o">/</span><span class="n">master</span> <span class="c1">#=&gt; untrackファイルがあるからダメとか言われる</span>
+</span></span><span class="line"><span class="cl"><span class="n">git</span> <span class="n">add</span> <span class="o">.</span>
+</span></span><span class="line"><span class="cl"><span class="n">git</span> <span class="n">checkout</span> <span class="o">-</span><span class="n">f</span>
+</span></span><span class="line"><span class="cl"><span class="n">git</span> <span class="n">reset</span> <span class="o">--</span><span class="n">hard</span> <span class="n">origin</span><span class="o">/</span><span class="n">master</span>
+</span></span><span class="line"><span class="cl"><span class="n">brew</span> <span class="n">update</span>
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p>brew update成功</p>
+<p>んでここを見つつ以下を実行<br>
+How to fix libv8 error from Gemfile on Mavericks?<br>
+
+<a href="http://stackoverflow.com/questions/19568852/how-to-fix-libv8-error-from-gemfile-on-mavericks" target="_blank" rel="noopener">http://stackoverflow.com/questions/19568852/how-to-fix-libv8-error-from-gemfile-on-mavericks</a></p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span><span class="lnt">2
+</span><span class="lnt">3
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-ruby" data-lang="ruby"><span class="line"><span class="cl"><span class="n">gem</span> <span class="n">uninstall</span> <span class="n">libv8</span>
+</span></span><span class="line"><span class="cl"><span class="n">brew</span> <span class="n">install</span> <span class="n">v8</span>
+</span></span><span class="line"><span class="cl"><span class="n">gem</span> <span class="n">install</span> <span class="n">therubyracer</span>
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p>brew install v8が通らない・・・</p></p>
+            
+              <footer>
+                <a href="https://yoshitsugufujii.github.io/blog/2013-10-28-mac%E3%82%92marvericks%E3%81%AB%E3%81%97%E3%81%9F%E3%82%89rails-server%E5%8B%95%E3%81%8B%E3%81%AA%E3%81%8F%E3%81%AA%E3%81%A3%E3%81%9F/" rel="full-article">続き →</a>
+              </footer>
+            
+          
+        </article>
+        
+        <article>
+          
+          
+
+<header>
+  <h1 class="entry-title">
     <a href="https://yoshitsugufujii.github.io/blog/2013-10-18-find_by%E3%81%AE%E3%82%88%E3%81%86%E3%81%AA%E3%83%80%E3%82%A4%E3%83%8A%E3%83%9F%E3%83%83%E3%82%AF%E3%83%95%E3%82%A1%E3%82%A4%E3%83%B3%E3%83%80%E3%81%A7%E4%BE%8B%E5%A4%96/">find_byのようなダイナミックファインダで例外</a>
   </h1>
   <p class="meta"><span class="articleDate">Oct 18th, 2013</span>
@@ -661,75 +784,6 @@ bundle config &ndash;global キー　値で設定できる。</p>
           
         </article>
         
-        <article>
-          
-          
-
-<header>
-  <h1 class="entry-title">
-    <a href="https://yoshitsugufujii.github.io/blog/2013-06-20-ransack%E3%82%92%E4%BD%BF%E3%81%A3%E3%81%9Fpolymorphic%E9%96%A2%E9%80%A3%E3%81%AE%E3%83%A2%E3%83%87%E3%83%AB%E3%81%AE%E6%A4%9C%E7%B4%A2%E5%87%A6%E7%90%86/">ransackを使ったpolymorphic関連のモデルの検索処理</a>
-  </h1>
-  <p class="meta"><span class="articleDate">Jun 20th, 2013</span>
-    
-    
-      <span class="tags">
-        
-      </span>
-    
-
-    
-  </p>
-</header>
-
-          
-            <p><p>polymorphic関連のモデルの検索処理をransack使って書いていて、どうやるんだ？<br>
-ってなった。答えはここにあった。<br>
-
-<a href="http://stackoverflow.com/questions/13077954/does-ransack-support-the-same-polymorhpic-belongs-to-associations-in-its-searche" target="_blank" rel="noopener">http://stackoverflow.com/questions/13077954/does-ransack-support-the-same-polymorhpic-belongs-to-associations-in-its-searche</a></p>
-<p>polymorphicに関してのわかりやすい説明はこちらのサイトで。</p>
-<p>
-<a href="http://shirusu-ni-tarazu.hatenablog.jp/entry/2012/11/04/173742" target="_blank" rel="noopener">http://shirusu-ni-tarazu.hatenablog.jp/entry/2012/11/04/173742</a></p>
-<p>説明にもここの情報を使わせていただきます。</p>
-<div class="highlight"><div class="chroma">
-<table class="lntable"><tr><td class="lntd">
-<pre tabindex="0" class="chroma"><code><span class="lnt"> 1
-</span><span class="lnt"> 2
-</span><span class="lnt"> 3
-</span><span class="lnt"> 4
-</span><span class="lnt"> 5
-</span><span class="lnt"> 6
-</span><span class="lnt"> 7
-</span><span class="lnt"> 8
-</span><span class="lnt"> 9
-</span><span class="lnt">10
-</span><span class="lnt">11
-</span></code></pre></td>
-<td class="lntd">
-<pre tabindex="0" class="chroma"><code class="language-ruby" data-lang="ruby"><span class="line"><span class="cl"><span class="k">class</span> <span class="nc">Image</span> <span class="o">&lt;</span> <span class="no">ActiveRecord</span><span class="o">::</span><span class="no">Base</span>
-</span></span><span class="line"><span class="cl">  <span class="n">belongs_to</span> <span class="ss">:imageable</span><span class="p">,</span> <span class="ss">:polymorphic</span> <span class="o">=&gt;</span> <span class="kp">true</span>
-</span></span><span class="line"><span class="cl"><span class="k">end</span>
-</span></span><span class="line"><span class="cl">
-</span></span><span class="line"><span class="cl"><span class="k">class</span> <span class="nc">Company</span> <span class="o">&lt;</span> <span class="no">ActiveRecord</span><span class="o">::</span><span class="no">Base</span>
-</span></span><span class="line"><span class="cl">  <span class="n">has_many</span> <span class="ss">:images</span><span class="p">,</span> <span class="ss">:as</span> <span class="o">=&gt;</span> <span class="ss">:imageable</span>
-</span></span><span class="line"><span class="cl"><span class="k">end</span>
-</span></span><span class="line"><span class="cl">
-</span></span><span class="line"><span class="cl"><span class="k">class</span> <span class="nc">User</span> <span class="o">&lt;</span> <span class="no">ActiveRecord</span><span class="o">::</span><span class="no">Base</span>
-</span></span><span class="line"><span class="cl">  <span class="n">has_many</span> <span class="ss">:images</span><span class="p">,</span> <span class="ss">:as</span> <span class="o">=&gt;</span> <span class="ss">:imageable</span>
-</span></span><span class="line"><span class="cl"><span class="k">end</span>
-</span></span></code></pre></td></tr></table>
-</div>
-</div><p>#Imageからみた検索</p>
-<h1 id="companyの名前のlike検索">companyの名前のlike検索</h1>
-<p>f.text  _field :imageable  _of  _Company  _type  _name  _cont</p>
-<p>#Imageからみた検索</p>
-<h1 id="userの名前のlike検索">userの名前のlike検索</h1>
-<p>f.text  _field :imageable  _of  _User  _type  _name  _cont</p>
-<p>polymorphic名 of 検索したいクラス名 + type + 検索対象列 + 条件<br>
-で検索できるみたい。</p></p>
-            
-          
-        </article>
-        
       
       
       
@@ -906,11 +960,17 @@ bundle config &ndash;global キー　値で設定できる。</p>
           
           
             
+          
+            
               <li class="post">
-                <a href="/blog/2026-12-20-herdr-memo/">AIと共同で使えるターミナルの付箋が欲しくてherdr-memoを作った</a>
+                <a href="/blog/2026-12-21-cctalk/">SlackからClaude CodeとCodexを操作するcctalkを作った</a>
               </li>
             
           
+            
+              <li class="post">
+                <a href="/blog/2026-12-20-herdr-memo/">AIと共同で使えるターミナルの付箋が欲しくてherdr-memoを作った</a>
+              </li>
             
           
             
@@ -922,12 +982,6 @@ bundle config &ndash;global キー　値で設定できる。</p>
             
               <li class="post">
                 <a href="/blog/2026-12-18-act-as-pr/">差分を見たいだけなのにPRを作るのが嫌でact-as-prを作った</a>
-              </li>
-            
-          
-            
-              <li class="post">
-                <a href="/blog/2025-10-21-rails%E3%82%92%E4%BD%BF%E3%81%A3%E3%81%9F%E9%96%8B%E7%99%BA%E3%81%A7%E6%9C%AC%E5%BD%93%E3%81%AB%E5%A4%A7%E4%BA%8B%E3%81%AA%E3%82%82%E3%81%AE/">Railsを使った開発で本当に大事なもの</a>
               </li>
             
           

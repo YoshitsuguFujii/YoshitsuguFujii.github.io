@@ -143,6 +143,38 @@
 
 <header>
   <h1 class="entry-title">
+    <a href="https://yoshitsugufujii.github.io/blog/2012-11-15-dump-format-error/">dump format error</a>
+  </h1>
+  <p class="meta"><span class="articleDate">Nov 15th, 2012</span>
+    
+    
+      <span class="tags">
+        
+      </span>
+    
+
+    
+  </p>
+</header>
+
+          
+            <p><p>自社サービスで二つのスマフォ用webアプリでsession共有して行き来している時にdump
+format errorとなって落ちることがあった。<br>
+一度発生すると、F5押してもずっとdump format error。</p>
+<p>原因はsessionにあることまでは色々なサイトを見ているうちにわかったんだけど、どこもブラウザのクッキー削除とかの解決方法しかなかった。</p>
+<p>原因を追っていたら、うちの場合はmemcache-clientでデータをマーシャルロードしている時に落ちていることがわかった。<br>
+んで、ロードする前のデータ見てたらflashの文字が見えたので、flashを使わなくしたらなんか解決したっぽい。</p>
+<p>なんか煮えきらない日記ですが、誰か困ってたらやってみるといいかもしれないです。</p></p>
+            
+          
+        </article>
+        
+        <article>
+          
+          
+
+<header>
+  <h1 class="entry-title">
     <a href="https://yoshitsugufujii.github.io/blog/2012-10-30-someone-call-me/">someone call me</a>
   </h1>
   <p class="meta"><span class="articleDate">Oct 30th, 2012</span>
@@ -602,51 +634,6 @@ jpmobile 1.0.0</p>
           
         </article>
         
-        <article>
-          
-          
-
-<header>
-  <h1 class="entry-title">
-    <a href="https://yoshitsugufujii.github.io/blog/2012-04-17-each_with_index%E3%81%AE%E9%96%8B%E5%A7%8B%E3%82%92%E4%BB%BB%E6%84%8F%E3%81%AE%E6%95%B0%E5%80%A4%E3%81%8B%E3%82%89/">each_with_indexの開始を任意の数値から</a>
-  </h1>
-  <p class="meta"><span class="articleDate">Apr 17th, 2012</span>
-    
-    
-      <span class="tags">
-        
-      </span>
-    
-
-    
-  </p>
-</header>
-
-          
-            <p><p>each  _with  _indexは0始まりでインデックスが使える。</p>
-<div class="highlight"><div class="chroma">
-<table class="lntable"><tr><td class="lntd">
-<pre tabindex="0" class="chroma"><code><span class="lnt">1
-</span></code></pre></td>
-<td class="lntd">
-<pre tabindex="0" class="chroma"><code class="language-ruby" data-lang="ruby"><span class="line"><span class="cl"><span class="o">[</span><span class="s2">&#34;a&#34;</span><span class="p">,</span><span class="s2">&#34;b&#34;</span><span class="o">].</span><span class="n">each_with_index</span><span class="p">{</span><span class="o">|</span><span class="n">elem</span><span class="p">,</span><span class="n">i</span><span class="o">|</span> <span class="nb">puts</span> <span class="n">i</span><span class="p">}</span> <span class="c1">#=&gt; 0 1</span>
-</span></span></code></pre></td></tr></table>
-</div>
-</div><p>でも連番降ったりとか１始まりが欲しい場合がある。<br>
-そんな場合。</p>
-<div class="highlight"><div class="chroma">
-<table class="lntable"><tr><td class="lntd">
-<pre tabindex="0" class="chroma"><code><span class="lnt">1
-</span></code></pre></td>
-<td class="lntd">
-<pre tabindex="0" class="chroma"><code class="language-ruby" data-lang="ruby"><span class="line"><span class="cl"><span class="o">[</span><span class="s2">&#34;a&#34;</span><span class="p">,</span><span class="s2">&#34;b&#34;</span><span class="o">].</span><span class="n">each</span><span class="o">.</span><span class="n">with_index</span><span class="p">(</span><span class="mi">1</span><span class="p">){</span><span class="o">|</span><span class="n">elem</span><span class="p">,</span><span class="n">i</span><span class="o">|</span> <span class="nb">puts</span> <span class="n">i</span><span class="p">}</span> <span class="c1">#=&gt; 1 2</span>
-</span></span></code></pre></td></tr></table>
-</div>
-</div><p>もちろん数値変えればスタートの値も変わる。</p></p>
-            
-          
-        </article>
-        
       
       
       
@@ -823,11 +810,17 @@ jpmobile 1.0.0</p>
           
           
             
+          
+            
               <li class="post">
-                <a href="/blog/2026-12-20-herdr-memo/">AIと共同で使えるターミナルの付箋が欲しくてherdr-memoを作った</a>
+                <a href="/blog/2026-12-21-cctalk/">SlackからClaude CodeとCodexを操作するcctalkを作った</a>
               </li>
             
           
+            
+              <li class="post">
+                <a href="/blog/2026-12-20-herdr-memo/">AIと共同で使えるターミナルの付箋が欲しくてherdr-memoを作った</a>
+              </li>
             
           
             
@@ -839,12 +832,6 @@ jpmobile 1.0.0</p>
             
               <li class="post">
                 <a href="/blog/2026-12-18-act-as-pr/">差分を見たいだけなのにPRを作るのが嫌でact-as-prを作った</a>
-              </li>
-            
-          
-            
-              <li class="post">
-                <a href="/blog/2025-10-21-rails%E3%82%92%E4%BD%BF%E3%81%A3%E3%81%9F%E9%96%8B%E7%99%BA%E3%81%A7%E6%9C%AC%E5%BD%93%E3%81%AB%E5%A4%A7%E4%BA%8B%E3%81%AA%E3%82%82%E3%81%AE/">Railsを使った開発で本当に大事なもの</a>
               </li>
             
           

@@ -143,6 +143,40 @@
 
 <header>
   <h1 class="entry-title">
+    <a href="https://yoshitsugufujii.github.io/blog/2015-03-13-%E9%96%A2%E9%80%A3%E5%85%88%E3%81%8C%E5%AD%98%E5%9C%A8%E3%81%97%E3%81%A6%E3%81%84%E3%81%9F%E3%82%89%E8%AB%96%E7%90%86%E5%89%8A%E9%99%A4%E9%96%A2%E9%80%A3%E5%85%88%E3%81%8C%E5%AD%98%E5%9C%A8%E3%81%97%E3%81%A6%E3%81%84%E3%81%AA%E3%81%8B%E3%81%A3%E3%81%9F%E3%82%89%E7%89%A9%E7%90%86%E5%89%8A%E9%99%A4/">関連先が存在していたら論理削除、関連先が存在していなかったら物理削除</a>
+  </h1>
+  <p class="meta"><span class="articleDate">Mar 13th, 2015</span>
+    
+    
+      <span class="tags">
+        
+      </span>
+    
+
+    
+  </p>
+</header>
+
+          
+            <p><p>という内容のものが業務で必要になり、処理を書きましたが勘違いでそんな仕様はどこにもなくお蔵入りになってしまって悔しいので
+ここでさらします。</p>
+<p>Gistではここに置いてあります。<br>
+
+<a href="https://gist.github.com/YoshitsuguFujii/e86d1f208a594ae4effa" target="_blank" rel="noopener">real_delete_discreetly</a></p></p>
+            
+              <footer>
+                <a href="https://yoshitsugufujii.github.io/blog/2015-03-13-%E9%96%A2%E9%80%A3%E5%85%88%E3%81%8C%E5%AD%98%E5%9C%A8%E3%81%97%E3%81%A6%E3%81%84%E3%81%9F%E3%82%89%E8%AB%96%E7%90%86%E5%89%8A%E9%99%A4%E9%96%A2%E9%80%A3%E5%85%88%E3%81%8C%E5%AD%98%E5%9C%A8%E3%81%97%E3%81%A6%E3%81%84%E3%81%AA%E3%81%8B%E3%81%A3%E3%81%9F%E3%82%89%E7%89%A9%E7%90%86%E5%89%8A%E9%99%A4/" rel="full-article">続き →</a>
+              </footer>
+            
+          
+        </article>
+        
+        <article>
+          
+          
+
+<header>
+  <h1 class="entry-title">
     <a href="https://yoshitsugufujii.github.io/blog/2015-03-12-%E9%96%8B%E7%99%BA%E7%92%B0%E5%A2%83development%E3%81%A7%E5%95%8F%E9%A1%8C%E3%81%AA%E3%81%8B%E3%81%A3%E3%81%9F%E3%81%AE%E3%81%ABdeploy%E3%81%97%E3%82%88%E3%81%86%E3%81%A8%E3%81%97%E3%81%9F%E3%82%89precompile%E3%81%A7%E3%81%93%E3%81%91%E3%82%8B/">開発環境(development)で問題なかったのにdeployしようとしたらprecompileでこける。</a>
   </h1>
   <p class="meta"><span class="articleDate">Mar 12th, 2015</span>
@@ -668,43 +702,6 @@ Qiita</a><br>
           
         </article>
         
-        <article>
-          
-          
-
-<header>
-  <h1 class="entry-title">
-    <a href="https://yoshitsugufujii.github.io/blog/2014-12-18-axlxs%E3%82%92%E4%BD%BF%E3%81%A3%E3%81%A6%E6%96%B0%E8%A6%8F%E3%83%95%E3%82%A1%E3%82%A4%E3%83%AB%E3%82%92%E4%BD%9C%E3%81%A3%E3%81%A6rubyxl%E3%81%A7%E8%AA%AD%E3%81%BF%E5%87%BA%E3%81%99%E8%A9%B1/">Axlxsを使って新規ファイルを作って、RubyXLで読み出す話</a>
-  </h1>
-  <p class="meta"><span class="articleDate">Dec 18th, 2014</span>
-    
-    
-      <span class="tags">
-        
-      </span>
-    
-
-    
-  </p>
-</header>
-
-          
-            <p><p>どんどんtipsがニッチになっていきますね。</p>
-<p>Axlxsで作ったファイルがRubyXLで読み取れませんでした。<br>
-一度エクセルで開いて保存すると読み取れるようになる。</p>
-<p>RubyXLでAxlxsで作成したファイルを読み込むと数値とかは辛うじて所々取れていたので文字コードかと思って色々やってみましたが、このページで解決</p>
-<p>
-<a href="https://github.com/randym/axlsx/issues/349" target="_blank" rel="noopener">Strings outputted not seen by rubyXL ? Issue   #349 ? randym/axlsx ?
-GitHub</a></p>
-<p>pkg = Package.create<br>
-したら<br>
-pkg.use  _shared  _strings = true<br>
-する必要があるみたいでした。</p>
-<p>これで無事に読みだすことができました。</p></p>
-            
-          
-        </article>
-        
       
       
       
@@ -881,11 +878,17 @@ pkg.use  _shared  _strings = true<br>
           
           
             
+          
+            
               <li class="post">
-                <a href="/blog/2026-12-20-herdr-memo/">AIと共同で使えるターミナルの付箋が欲しくてherdr-memoを作った</a>
+                <a href="/blog/2026-12-21-cctalk/">SlackからClaude CodeとCodexを操作するcctalkを作った</a>
               </li>
             
           
+            
+              <li class="post">
+                <a href="/blog/2026-12-20-herdr-memo/">AIと共同で使えるターミナルの付箋が欲しくてherdr-memoを作った</a>
+              </li>
             
           
             
@@ -897,12 +900,6 @@ pkg.use  _shared  _strings = true<br>
             
               <li class="post">
                 <a href="/blog/2026-12-18-act-as-pr/">差分を見たいだけなのにPRを作るのが嫌でact-as-prを作った</a>
-              </li>
-            
-          
-            
-              <li class="post">
-                <a href="/blog/2025-10-21-rails%E3%82%92%E4%BD%BF%E3%81%A3%E3%81%9F%E9%96%8B%E7%99%BA%E3%81%A7%E6%9C%AC%E5%BD%93%E3%81%AB%E5%A4%A7%E4%BA%8B%E3%81%AA%E3%82%82%E3%81%AE/">Railsを使った開発で本当に大事なもの</a>
               </li>
             
           

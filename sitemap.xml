@@ -2,28 +2,40 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
   xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
-    <loc>https://yoshitsugufujii.github.io/blog/2026-12-20-herdr-memo/</loc>
-    <lastmod>2026-12-20T11:00:00+09:00</lastmod>
-  </url><url>
     <loc>https://yoshitsugufujii.github.io/tags/claude-code/</loc>
+    <lastmod>2026-12-21T10:00:00+09:00</lastmod>
+  </url><url>
+    <loc>https://yoshitsugufujii.github.io/tags/codex/</loc>
+    <lastmod>2026-12-21T10:00:00+09:00</lastmod>
+  </url><url>
+    <loc>https://yoshitsugufujii.github.io/post/</loc>
+    <lastmod>2026-12-21T10:00:00+09:00</lastmod>
+  </url><url>
+    <loc>https://yoshitsugufujii.github.io/tags/python/</loc>
+    <lastmod>2026-12-21T10:00:00+09:00</lastmod>
+  </url><url>
+    <loc>https://yoshitsugufujii.github.io/tags/slack/</loc>
+    <lastmod>2026-12-21T10:00:00+09:00</lastmod>
+  </url><url>
+    <loc>https://yoshitsugufujii.github.io/blog/2026-12-21-cctalk/</loc>
+    <lastmod>2026-12-21T10:00:00+09:00</lastmod>
+  </url><url>
+    <loc>https://yoshitsugufujii.github.io/tags/</loc>
+    <lastmod>2026-12-21T10:00:00+09:00</lastmod>
+  </url><url>
+    <loc>https://yoshitsugufujii.github.io/tags/%E3%83%84%E3%83%BC%E3%83%AB/</loc>
+    <lastmod>2026-12-21T10:00:00+09:00</lastmod>
+  </url><url>
+    <loc>https://yoshitsugufujii.github.io/</loc>
+    <lastmod>2026-12-21T10:00:00+09:00</lastmod>
+  </url><url>
+    <loc>https://yoshitsugufujii.github.io/blog/2026-12-20-herdr-memo/</loc>
     <lastmod>2026-12-20T11:00:00+09:00</lastmod>
   </url><url>
     <loc>https://yoshitsugufujii.github.io/tags/go/</loc>
     <lastmod>2026-12-20T11:00:00+09:00</lastmod>
   </url><url>
     <loc>https://yoshitsugufujii.github.io/tags/herdr/</loc>
-    <lastmod>2026-12-20T11:00:00+09:00</lastmod>
-  </url><url>
-    <loc>https://yoshitsugufujii.github.io/post/</loc>
-    <lastmod>2026-12-20T11:00:00+09:00</lastmod>
-  </url><url>
-    <loc>https://yoshitsugufujii.github.io/tags/</loc>
-    <lastmod>2026-12-20T11:00:00+09:00</lastmod>
-  </url><url>
-    <loc>https://yoshitsugufujii.github.io/tags/%E3%83%84%E3%83%BC%E3%83%AB/</loc>
-    <lastmod>2026-12-20T11:00:00+09:00</lastmod>
-  </url><url>
-    <loc>https://yoshitsugufujii.github.io/</loc>
     <lastmod>2026-12-20T11:00:00+09:00</lastmod>
   </url><url>
     <loc>https://yoshitsugufujii.github.io/blog/2026-12-19-mdpeek/</loc>
